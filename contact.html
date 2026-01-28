@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Direction de l'Urbanisme de Thiès</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+         /* Carte du footer */
+        #footerMap {
+            width: 100%;
+            height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Animation du marker */
+        .custom-footer-marker {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #footerMap {
+                height: 180px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <div>
+                        <h1>Direction de l'Urbanisme</h1>
+                        <p>Région de Thiès</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="vf_plateforme.html">Gestion des Baux</a></li>
+                    <li><a href="geoportail_final.html">Géoportail</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Contactez-nous</h2>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="content-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h3>Envoyez-nous un message</h3>
+                    <div class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label>Nom complet *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Objet *</label>
+                            <select id="subject" name="subject">
+                                <option>Demande d'information</option>
+                                <option>Permis de construire</option>
+                                <option>Certificat d'urbanisme</option>
+                                <option>Lotissement</option>
+                                <option>Réclamation</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea id="message" name="message" rows="6" required></textarea>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="submitContactForm()">Envoyer le message</button>
+                        <div id="formStatus" style="margin-top: 1rem; text-align: center;"></div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info-container">
+                    <!-- Address Card -->
+                    <div class="contact-card">
+                        <h3>Coordonnées</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>Adresse</strong>
+                                <p>Q3V9+RQH<br>Thiès, Sénégal</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <strong>Téléphone</strong>
+                                <p>+221 33 954 04 65</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <strong>Email</strong>
+                                <p>urbanismethies@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hours Card -->
+                    <div class="contact-card">
+                        <h3>Horaires d'ouverture</h3>
+                        <div class="hours-list">
+                            <div class="hours-item">
+                                <span class="day">Lundi - Vendredi</span>
+                                <span class="time">9h00 - 17h00</span>
+                            </div>
+                            <div class="hours-item">
+                                <span class="day">Samedi - Dimanche</span>
+                                <span class="time closed">Fermé</span>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <strong>💡 Conseil</strong>
+                            <p>Nous vous recommandons de prendre rendez-vous avant votre visite pour les dossiers complexes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="contact-card emergency">
+                        <h3>Urgence Urbanisme</h3>
+                        <p>Pour signaler une construction illégale ou une urgence en matière d'urbanisme</p>
+                        <div class="emergency-number">
+                            📞 +221 77 XXX XX XX
+                        </div>
+                        <p class="small-text">Disponible 24h/24</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <h3>Comment nous trouver</h3>
+                <div class="location-map">
+                    <div class="map-placeholder">
+                        <p>🗺️ Carte de localisation</p>
+                        <p class="small-text">Avenue Hophouêt Boigny, Thiès</p>
+                        <p class="small-text">Coordonnées GPS: 14.7886° N, 16.9256° W</p>
+                    </div>
+                </div>
+                <div class="directions-info">
+                    <h4>Accès et Parking</h4>
+                    <ul>
+                        <li> Parking gratuit disponible devant le bâtiment</li>
+                        <li> Accessible en transports en commun (bus et taxi)</li>
+                        <li> Situé à l'Avenue Hophouêt Boigny - THIES</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h3>Questions Fréquentes</h3>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h4>Quel est le délai pour obtenir un permis de construire ?</h4>
+                        <p>Le délai moyen est de 2 à 3 mois selon la complexité du projet. Nous vous recommandons de déposer votre dossier complet pour éviter tout retard.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Dois-je prendre rendez-vous ?</h4>
+                        <p>Non obligatoire pour les demandes simples, mais recommandé pour les dossiers complexes afin de bénéficier d'un accompagnement personnalisé.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Quels sont les frais de dossier ?</h4>
+                        <p>Les frais varient selon le type de demande. Contactez-nous pour obtenir le barème détaillé ou consultez notre page Services.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Comment suivre l'avancement de mon dossier ?</h4>
+                        <p>Vous recevez un numéro de dossier lors du dépôt. Vous pouvez nous contacter par téléphone ou email avec ce numéro pour connaître l'état d'avancement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Direction de l'Urbanisme</h4>
+                    <p>Ville de Thiès - Sénégal</p>
+                     <!-- Carte de localisation -->
+                    <div id="footerMap"></div>
+                </div>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Plan du site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>Q3V9+RQH, Thiès</p>
+                    <p>urbanisme@ville-thies.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Direction de l'Urbanisme de Thiès - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Initialisation et fonction -->
+    <script type="text/javascript">
+        // Initialiser EmailJS
+        (function(){
+            emailjs.init("EEpa_bQb4fsPUDTzD"); // 
+        })();
+        
+        // Fonction de soumission du formulaire
+        function submitContactForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const statusDiv = document.getElementById('formStatus');
+
+            // Validation
+            if (!name || !email || !message) {
+                statusDiv.innerHTML = '<p style="color: #dc2626; font-weight: bold;">⚠️ Veuillez remplir tous les champs obligatoires (*)</p>';
+                return;
+            }
+
+            // Validation email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                statusDiv.innerHTML = '<p style="color: #dc2626; font-weight: bold;">⚠️ Veuillez entrer une adresse email valide</p>';
+                return;
+            }
+
+            // Loader
+            statusDiv.innerHTML = '<p style="color: #2563eb;">📤 Envoi en cours...</p>';
+
+            // Données email
+            const emailData = {
+                from_name: name,
+                from_email: email,
+                phone: phone || 'Non renseigné',
+                subject: subject,
+                message: message,
+                reply_to: email
+            };
+
+            // Envoyer via EmailJS
+            emailjs.send('service_kpdk1yk', 'template_95xpu2n', emailData) // ⬅️ Remplacez ici
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    statusDiv.innerHTML = '<p style="color: #22c55e; font-weight: bold;">✅ Message envoyé avec succès!</p>';
+                    
+                    // Réinitialiser
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('phone').value = '';
+                    document.getElementById('message').value = '';
+                    
+                    setTimeout(function() {
+                        statusDiv.innerHTML = '';
+                    }, 5000);
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    statusDiv.innerHTML = '<p style="color: #dc2626; font-weight: bold;">❌ Erreur lors de l\'envoi.</p>';
+                });
+        }
+    </script>
+    
+<!-- Leaflet JS -->
+     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Script pour initialiser la carte -->
+    <script>
+        // Attendre que tout soit chargé
+        window.addEventListener('load', function() {
+            console.log('Initialisation de la carte footer...');
+            
+            setTimeout(function() {
+                try {
+                    // Vérifier que Leaflet est bien chargé
+                    if (typeof L === 'undefined') {
+                        console.error('Leaflet n\'est pas chargé !');
+                        return;
+                    }
+                    
+                    // Vérifier que l'élément existe
+                    const mapElement = document.getElementById('footerMap');
+                    if (!mapElement) {
+                        console.error('Élément #footerMap introuvable !');
+                        return;
+                    }
+                    
+                    console.log('Création de la carte...');
+                    
+                    // Coordonnées de Q3V9+RQH, Thiès
+                    const lat = 14.79503;
+                    const lng = -16.9306;
+                    
+                    // Créer la carte
+                    const footerMap = L.map('footerMap', {
+                        center: [lat, lng],
+                        zoom: 15,
+                        zoomControl: true,
+                        scrollWheelZoom: false,
+                        dragging: true,
+                        touchZoom: true,
+                        doubleClickZoom: true
+                    });
+                    
+                    console.log('Ajout du fond de carte...');
+                    
+                    // Ajouter le fond de carte
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap',
+                        maxZoom: 19
+                    }).addTo(footerMap);
+                    
+                    // Créer l'icône personnalisée
+                    const customIcon = L.divIcon({
+                        className: 'custom-footer-marker',
+                        html: `
+                            <div style="
+                                background: #ef4444;
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50% 50% 50% 0;
+                                transform: rotate(-45deg);
+                                border: 3px solid white;
+                                box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            ">
+                                <span style="
+                                    color: white;
+                                    font-size: 20px;
+                                    transform: rotate(45deg);
+                                ">🏛️</span>
+                            </div>
+                        `,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40]
+                    });
+                    
+                    // Ajouter le marker
+                    const marker = L.marker([lat, lng], { icon: customIcon }).addTo(footerMap);
+                    
+                    // Ajouter le popup
+                    marker.bindPopup(`
+                        <div style="text-align: center; padding: 8px;">
+                            <strong style="color: #1e40af; font-size: 15px;">Direction de l'Urbanisme</strong><br>
+                            <span style="color: #6b7280; font-size: 13px;">Ville de Thiès</span><br>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" 
+                               target="_blank" 
+                               style="color: #3b82f6; font-size: 12px; text-decoration: none; margin-top: 8px; display: inline-block; font-weight: bold;">
+                               📍 Ouvrir dans Google Maps →
+                            </a>
+                        </div>
+                    `).openPopup();
+                    
+                    // Ajuster la taille
+                    setTimeout(function() {
+                        footerMap.invalidateSize();
+                    }, 250);
+                    
+                    console.log('✅ Carte footer initialisée avec succès !');
+                    
+                } catch (error) {
+                    console.error('❌ Erreur lors de l\'initialisation de la carte:', error);
+                }
+            }, 500); // Attendre 500ms pour s'assurer que tout est chargé
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+        const geoportailLinks = document.querySelectorAll('a[href*="geoportail"]');
+        
+        geoportailLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isLoggedIn = sessionStorage.getItem('geoportail_logged_in');
+                
+                if (isLoggedIn) {
+                    window.location.href = 'geoportail_final.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

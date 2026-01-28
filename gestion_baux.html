@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Baux - DRUH Thiès</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+    <link rel="stylesheet" href="baux-styles.css">
+</head>
+<body>
+    <!-- Navigation principale du site -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <div>
+                        <h1>Direction de l'Urbanisme</h1>
+                        <p>Région de Thiès</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="geoportail_final.html">Géoportail</a></li>
+                    <li><a href="gestion-baux.html" class="active">Gestion des Baux</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu de la plateforme -->
+    <div id="bauxApp">
+        <!-- Le contenu sera inséré ici par le JavaScript -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Direction de l'Urbanisme</h4>
+                    <p>Ville de Thiès - Sénégal</p>
+                    <div id="footerMap"></div>
+                </div>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Plan du site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>Q3V9+RQH, Thiès</p>
+                    <p>urbanisme@ville-thies.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Direction de l'Urbanisme de Thiès - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="baux-app.js"></script>
+    
+    <!-- Script carte footer -->
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                try {
+                    if (typeof L === 'undefined') return;
+                    
+                    const mapElement = document.getElementById('footerMap');
+                    if (!mapElement) return;
+                    
+                    const lat = 14.79503;
+                    const lng = -16.9306;
+                    
+                    const footerMap = L.map('footerMap', {
+                        center: [lat, lng],
+                        zoom: 15,
+                        zoomControl: true,
+                        scrollWheelZoom: false,
+                        dragging: true
+                    });
+                    
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap',
+                        maxZoom: 19
+                    }).addTo(footerMap);
+                    
+                    const customIcon = L.divIcon({
+                        className: 'custom-footer-marker',
+                        html: `<div style="background: #ef4444; width: 40px; height: 40px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 3px 10px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;"><span style="color: white; font-size: 20px; transform: rotate(45deg);">🏛️</span></div>`,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40]
+                    });
+                    
+                    const marker = L.marker([lat, lng], { icon: customIcon }).addTo(footerMap);
+                    
+                    marker.bindPopup(`<div style="text-align: center; padding: 8px;"><strong style="color: #1e40af; font-size: 15px;">Direction de l'Urbanisme</strong><br><span style="color: #6b7280; font-size: 13px;">Ville de Thiès</span><br><a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" style="color: #3b82f6; font-size: 12px; text-decoration: none; margin-top: 8px; display: inline-block; font-weight: bold;">📍 Ouvrir dans Google Maps →</a></div>`).openPopup();
+                    
+                    setTimeout(() => footerMap.invalidateSize(), 250);
+                } catch (error) {
+                    console.error('Erreur carte:', error);
+                }
+            }, 500);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+        const geoportailLinks = document.querySelectorAll('a[href*="geoportail"]');
+        
+        geoportailLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isLoggedIn = sessionStorage.getItem('geoportail_logged_in');
+                
+                if (isLoggedIn) {
+                    window.location.href = 'geoportail_final.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

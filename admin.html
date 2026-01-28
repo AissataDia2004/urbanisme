@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - Géoportail Thiès</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3353ad 0%, #3351b3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .admin-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            font-size: 24px;
+        }
+
+        .admin-header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .admin-body {
+            padding: 30px;
+        }
+
+        .add-user-form {
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e40af;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+        }
+
+        .btn-geoportail {
+            background: #3b82f6;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .btn-logout {
+            background: white;
+            color: #1e40af;
+            border: 2px solid white;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .users-table th {
+            background: #f3f4f6;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .users-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .success-message, .error-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1e40af;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <div>
+                <h1>🏛️ Gestion des Agents</h1>
+                <p>Chef de Division - Direction de l'Urbanisme</p>
+            </div>
+            <div>
+                <button class="btn btn-geoportail" onclick="accessGeoportail()">
+                    🗺️ Accéder au Géoportail
+                </button>
+                <button class="btn btn-logout" onclick="logout()">
+                    Déconnexion
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-body">
+            <div class="success-message" id="successMessage"></div>
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="add-user-form">
+                <h3 style="margin-bottom: 20px; color: #374151;">➕ Ajouter un nouvel agent</h3>
+                <form id="addUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Prénom</label>
+                            <input type="text" id="newFirstName" required placeholder="Ex: Moussa">
+                        </div>
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" id="newLastName" required placeholder="Ex: Diop">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="newEmail" required placeholder="moussa.diop@ville-thies.sn">
+                        </div>
+                        <div class="form-group">
+                            <label>Mot de passe</label>
+                            <input type="password" id="newPassword" required placeholder="Minimum 6 caractères" minlength="6">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-add">➕ Ajouter l'agent</button>
+                </form>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #374151;">
+                📋 Liste des agents autorisés (<span id="userCount">0</span>)
+            </h3>
+
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px;">Chargement des agents...</p>
+            </div>
+
+            <table class="users-table" id="usersTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Prénom</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+            </table>
+
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>👥 Aucun agent enregistré pour le moment</p>
+                <p style="font-size: 14px; margin-top: 10px;">Ajoutez des agents avec le formulaire ci-dessus</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Vérifier l'authentification admin
+        if (!sessionStorage.getItem('admin_logged_in')) {
+            window.location.href = 'login.html';
+        }
+
+        let users = [];
+
+        // Charger les utilisateurs
+        async function loadUsers() {
+            try {
+                const response = await fetch('api.php?action=get_users');
+                const data = await response.json();
+
+                if (data.success) {
+                    users = data.users;
+                    displayUsers();
+                } else {
+                    showError('Erreur lors du chargement des utilisateurs');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                showError('Erreur de connexion au serveur');
+            }
+        }
+
+        // Afficher les utilisateurs
+        function displayUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            const table = document.getElementById('usersTable');
+            const emptyState = document.getElementById('emptyState');
+            const loadingState = document.getElementById('loadingState');
+            const userCount = document.getElementById('userCount');
+
+            loadingState.style.display = 'none';
+            tbody.innerHTML = '';
+            userCount.textContent = users.length;
+
+            if (users.length === 0) {
+                table.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            table.style.display = 'table';
+
+            users.forEach((user, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${user.firstName}</td>
+                    <td>${user.lastName}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <button class="btn-delete" onclick="deleteUser('${user.email}')">
+                            🗑️ Supprimer
+                        </button>
+                    </td>
+                `;
+            });
+        }
+
+        // Ajouter un utilisateur
+        document.getElementById('addUserForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const newUser = {
+                firstName: document.getElementById('newFirstName').value,
+                lastName: document.getElementById('newLastName').value,
+                email: document.getElementById('newEmail').value,
+                password: document.getElementById('newPassword').value
+            };
+
+            try {
+                const response = await fetch('api.php?action=add_user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newUser)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showSuccess(`✅ Agent ${newUser.firstName} ${newUser.lastName} ajouté avec succès !`);
+                    this.reset();
+                    await loadUsers();
+                } else {
+                    showError(data.message || 'Erreur lors de l\'ajout');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                showError('Erreur de connexion au serveur');
+            }
+        });
+
+        // Supprimer un utilisateur
+        async function deleteUser(email) {
+            const user = users.find(u => u.email === email);
+            if (!confirm(`Êtes-vous sûr de vouloir supprimer ${user.firstName} ${user.lastName} ?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch('api.php?action=delete_user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showSuccess('🗑️ Agent supprimé avec succès');
+                    await loadUsers();
+                } else {
+                    showError(data.message || 'Erreur lors de la suppression');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                showError('Erreur de connexion au serveur');
+            }
+        }
+
+        // Afficher message de succès
+        function showSuccess(message) {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = message;
+            successMsg.style.display = 'block';
+            setTimeout(() => successMsg.style.display = 'none', 3000);
+        }
+
+        // Afficher message d'erreur
+        function showError(message) {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+            setTimeout(() => errorMsg.style.display = 'none', 3000);
+        }
+
+        // Accéder au géoportail
+        function accessGeoportail() {
+            const chefUser = {
+                firstName: 'Chef',
+                lastName: 'de Division',
+                email: 'chef_division@ville-thies.sn',
+                role: 'admin'
+            };
+
+            sessionStorage.setItem('geoportail_logged_in', 'true');
+            sessionStorage.setItem('geoportail_user', JSON.stringify(chefUser));
+            window.open('geoportail_final.html', '_blank');
+        }
+
+        // Déconnexion
+        function logout() {
+            if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
+                sessionStorage.removeItem('admin_logged_in');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Charger les utilisateurs au démarrage
+        loadUsers();
+    </script>
+</body>
+</html>

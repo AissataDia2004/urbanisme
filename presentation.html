@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation - Direction de l'Urbanisme de Thiès</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* ================ ANIMATIONS AU DÉFILEMENT ================ */
+
+/* Intersection Observer - Classes d'animation */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ================ HERO INTRODUCTION ================ */
+.intro-hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+}
+
+.intro-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.intro-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.intro-hero h2 {
+    color: white;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.intro-lead {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ================ SECTIONS ANIMÉES ================ */
+.animated-section {
+    padding: 80px 20px;
+}
+
+.bg-light {
+    background: #f8fafc;
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-gradient::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* ================ CONTENT ROW ================ */
+.content-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content-text {
+    padding: 20px 0;
+}
+
+.section-label {
+    display: inline-block;
+    color: #3b82f6;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.content-text h3 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.content-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.check-list li {
+    padding: 12px 0 12px 35px;
+    position: relative;
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.check-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: #10b981;
+    font-weight: bold;
+    font-size: 18px;
+    width: 24px;
+    height: 24px;
+    background: #d1fae5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================ VISUAL CARDS ================ */
+.visual-card {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
+
+.visual-card:hover {
+    transform: translateY(-10px);
+}
+
+.visual-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.visual-card h4 {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.visual-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ================ STRUCTURE DIAGRAM ================ */
+.structure-diagram {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.structure-item {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.structure-item:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.2);
+}
+
+.structure-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.structure-item h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.structure-item p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* ================ ACTIVITIES GRID ================ */
+.section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+}
+
+.section-header h3 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    font-size: 18px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.activity-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.activity-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15);
+    border-left-color: #3b82f6;
+}
+
+.activity-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.activity-card h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.activity-card p {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* ================ PARTICIPATION LIST ================ */
+.text-white {
+    color: white;
+}
+
+.participation-list {
+    margin-top: 30px;
+}
+
+.participation-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+}
+
+.participation-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(10px);
+}
+
+.participation-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.participation-item strong {
+    display: block;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.participation-item p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ================ COLLABORATION VISUAL ================ */
+.collab-visual {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collab-circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+.pulse {
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* ================ STATS SECTION NEW ================ */
+.stats-section-new {
+    background: linear-gradient(to bottom, #f8fafc 0%, white 100%);
+    padding: 80px 20px;
+}
+
+.stats-grid-new {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card-new {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card-new::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    transform: scaleX(0);
+    transition: transform 0.6s ease;
+}
+
+.stat-card-new.visible::before {
+    transform: scaleX(1);
+}
+
+.stat-card-new:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15);
+}
+
+.stat-number-new {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1e40af;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label-new {
+    font-size: 16px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.stat-bar {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    margin: 20px auto 0;
+    border-radius: 2px;
+}
+
+/* ================ RESPONSIVE ================ */
+@media (max-width: 968px) {
+    .content-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .order-mobile-1 {
+        order: 1;
+    }
+    
+    .order-mobile-2 {
+        order: 2;
+    }
+    
+    .intro-hero h2 {
+        font-size: 32px;
+    }
+    
+    .intro-lead {
+        font-size: 16px;
+    }
+    
+    .content-text h3 {
+        font-size: 28px;
+    }
+    
+    .section-header h3 {
+        font-size: 32px;
+    }
+    
+    .structure-diagram {
+        grid-template-columns: 1fr;
+    }
+    
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .collab-visual {
+        height: 250px;
+    }
+    
+    .collab-circle {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 640px) {
+    .animated-section {
+        padding: 50px 20px;
+    }
+    
+    .intro-hero {
+        padding: 60px 20px;
+    }
+    
+    .intro-hero h2 {
+        font-size: 26px;
+    }
+    
+    .stats-grid-new {
+        grid-template-columns: 1fr;
+    }
+}
+        /* Carte du footer */
+        #footerMap {
+            width: 100%;
+            height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Animation du marker */
+        .custom-footer-marker {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #footerMap {
+                height: 180px;
+            }
+        }
+
+        /* ================ ORGANIGRAMME ================ */
+.organigramme {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+
+.org-level {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.org-card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 14px;
+    min-width: 220px;
+    text-align: center;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #3b82f6;
+    transition: all 0.3s ease;
+}
+
+.org-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.org-card p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.org-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 40px rgba(59, 130, 246, 0.2);
+}
+
+/* Carte principale */
+.org-card.chief {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af);
+    color: white;
+    border-top: none;
+}
+
+.org-card.chief h4,
+.org-card.chief p {
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .org-card {
+        min-width: 100%;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <div>
+                        <h1>Direction de l'Urbanisme</h1>
+                        <p>Région de Thiès</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html" class="active">Présentation</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="vf_plateforme.html">Gestion des Baux</a></li>
+                    <li><a href="geoportail_final.html">Géoportail</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Introduction -->
+    <section class="intro-hero">
+        <div class="container">
+            <div class="intro-content fade-in-up">
+                <span class="intro-badge">Créée en 1983</span>
+                <h2>Division Régionale de l'Urbanisme et de l'Habitat de Thiès</h2>
+                <p class="intro-lead">Créée par arrêté n° 131/MUH du 05 Octobre 1983, notre division applique la politique gouvernementale dans le domaine de l'urbanisme et de l'habitat, conformément aux décrets 83-1059 et 91-435.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section avec Animation -->
+    <section class="animated-section">
+        <div class="container">
+            <div class="content-row slide-in-left">
+                <div class="content-text">
+                    <span class="section-label">Notre Mission</span>
+                    <h3>Application de la politique d'urbanisme</h3>
+                    <p>La Division Régionale de l'Urbanisme et de l'Habitat de Thiès assure l'application de la politique du Gouvernement dans le domaine de l'urbanisme et de l'habitat sur l'ensemble de la région.</p>
+                    <p>Nous veillons au développement harmonieux du territoire urbain, à l'application des règles d'urbanisme et à la délivrance des autorisations de construire pour une ville durable et organisée.</p>
+                </div>
+                <div class="content-visual">
+                    <div class="visual-card">
+                        <div class="visual-icon"></div>
+                        <h4>Institution de référence</h4>
+                        <p>Plus de 40 ans d'expertise au service du développement urbain de Thiès</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="animated-section bg-light">
+        <div class="container">
+            <div class="content-row slide-in-right">
+                <div class="content-visual order-mobile-2">
+                    <div class="structure-diagram">
+                        <div class="structure-item">
+                            <div class="structure-icon"></div>
+                            <h5>Services Départementaux</h5>
+                            <p>Mbour et Tivaouane</p>
+                        </div>
+                        <div class="structure-item">
+                            <div class="structure-icon"></div>
+                            <h5>Bureau Construction</h5>
+                            <p>Patrimoine Bâti</p>
+                        </div>
+                        <div class="structure-item">
+                            <div class="structure-icon"></div>
+                            <h5>Bureau Gestion</h5>
+                            <p>Administration</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-text order-mobile-1">
+                    <span class="section-label">Notre Structure</span>
+                    <h3>Une organisation au service du territoire</h3>
+                    <p>La Division Régionale comprend quatre entités complémentaires qui assurent une couverture complète de la région de Thiès :</p>
+                    <ul class="check-list">
+                        <li>Service Départemental de l'Urbanisme et de l'Habitat à Mbour</li>
+                        <li>Service Départemental de l'Urbanisme et de l'Habitat à Tivaouane</li>
+                        <li>Bureau de la Construction et de l'Entretien du Patrimoine Bâti</li>
+                        <li>Bureau de Gestion administrative</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organigramme -->
+<section class="animated-section bg-light">
+    <div class="container">
+        <div class="section-header fade-in-up">
+            <span class="section-label">Organisation</span>
+            <h3>Organigramme de la Division</h3>
+            <p>Structure organisationnelle de la Division Régionale de l'Urbanisme de Thiès</p>
+        </div>
+
+        <div class="organigramme fade-in-up">
+
+            <!-- Niveau 1 -->
+            <div class="org-level">
+                <div class="org-card chief">
+                    <h4>Chef de la Division Régionale</h4>
+                    <p>de l’Urbanisme</p>
+                </div>
+            </div>
+
+            <!-- Niveau 2 -->
+            <div class="org-level">
+                <div class="org-card">
+                    <h4>Secrétariat Général</h4>
+                </div>
+                <div class="org-card">
+                    <h4>Secrétariat Particulier du Chef</h4>
+                </div>
+            </div>
+
+            <!-- Niveau 3 -->
+            <div class="org-level">
+                <div class="org-card">
+                    <h4>Bureau Architecture et Patrimoine Batie</h4>
+                </div>
+                <div class="org-card">
+                    <h4>Bureau Lotissement et Géomatique</h4>
+                </div>
+            </div>
+
+            <!-- Niveau 4 -->
+            <div class="org-level">
+                <div class="org-card">
+                    <h4>Bureau Permis de Construire</h4>
+                </div>
+                <div class="org-card">
+                    <h4>Bureau de Contrôle</h4>
+                </div>
+                <div class="org-card">
+                    <h4>Bureau des Ressources Humaines</h4>
+                </div>
+            </div>
+
+            <!-- Niveau 5 -->
+            <div class="org-level">
+                <div class="org-card">
+                    <h4>Bureau Courrier et Branchement d’Eau</h4>
+                </div>
+                <div class="org-card">
+                    <h4>Chef du Parking</h4>
+                </div>
+                <div class="org-card">
+                    <h4>Poste de Sécurité</h4>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- Principales Activités -->
+    <section class="animated-section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-label">Nos Activités</span>
+                <h3>Des missions variées et essentielles</h3>
+                <p>La Division Régionale mène un large éventail d'activités pour assurer le développement urbain harmonieux de la région</p>
+            </div>
+
+            <div class="activities-grid">
+                <div class="activity-card slide-in-left" style="animation-delay: 0.1s;">
+                    <div class="activity-icon"></div>
+                    <h4>Planification Urbaine</h4>
+                    <p>Étude et application des schémas et Plans Directeurs d'Urbanisme, Plans d'Urbanisme de référence, plans de détail et plans de lotissement</p>
+                </div>
+                
+                <div class="activity-card slide-in-right" style="animation-delay: 0.2s;">
+                    <div class="activity-icon"></div>
+                    <h4>Contrôle et Régulation</h4>
+                    <p>Contrôle des constructions et occupations irrégulières pour garantir le respect des normes urbanistiques</p>
+                </div>
+                
+                <div class="activity-card slide-in-left" style="animation-delay: 0.3s;">
+                    <div class="activity-icon"></div>
+                    <h4>Instruction Administrative</h4>
+                    <p>Instruction et délivrance des permis de construire, Certificats d'Urbanisme, Certificats de Conformité, Attestations d'Urbanisme</p>
+                </div>
+                
+                <div class="activity-card slide-in-right" style="animation-delay: 0.4s;">
+                    <div class="activity-icon"></div>
+                    <h4>Espaces Verts</h4>
+                    <p>Étude et réalisation de projets d'aménagement d'espaces verts publics et entretien des espaces verts des palais nationaux</p>
+                </div>
+                
+                <div class="activity-card slide-in-left" style="animation-delay: 0.5s;">
+                    <div class="activity-icon"></div>
+                    <h4>Surveillance des Travaux</h4>
+                    <p>Surveillance des travaux neufs de bâtiments administratifs pour garantir la qualité des réalisations</p>
+                </div>
+                
+                <div class="activity-card slide-in-right" style="animation-delay: 0.6s;">
+                    <div class="activity-icon"></div>
+                    <h4>Gestion du Patrimoine</h4>
+                    <p>Entretien et gestion des bâtiments administratifs de la région</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Participations -->
+    <section class="animated-section bg-gradient">
+        <div class="container">
+            <div class="content-row slide-in-left">
+                <div class="content-text text-white">
+                    <span class="section-label" style="color: rgba(255,255,255,0.9);">Collaborations Institutionnelles</span>
+                    <h3 style="color: white;">Un acteur clé du développement régional</h3>
+                    <p style="color: rgba(255,255,255,0.95);">La Division Régionale participe activement aux instances de décision et de coordination régionales pour une action publique cohérente et efficace.</p>
+                    
+                    <div class="participation-list">
+                        <div class="participation-item">
+                            <div class="participation-icon"></div>
+                            <div>
+                                <strong>Comité Régional de Développement (CRD)</strong>
+                                <p>Participation aux orientations stratégiques du développement régional</p>
+                            </div>
+                        </div>
+                        <div class="participation-item">
+                            <div class="participation-icon"></div>
+                            <div>
+                                <strong>Commission Régionale d'Urbanisme</strong>
+                                <p>Validation des projets d'aménagement et d'urbanisme</p>
+                            </div>
+                        </div>
+                        <div class="participation-item">
+                            <div class="participation-icon"></div>
+                            <div>
+                                <strong>Commission Régionale de la Protection Civile</strong>
+                                <p>Prévention des risques dans les projets de construction</p>
+                            </div>
+                        </div>
+                        <div class="participation-item">
+                            <div class="participation-icon"></div>
+                            <div>
+                                <strong>Commission de surveillance de la Maison d'Arrêt</strong>
+                                <p>Contrôle des conditions de détention et infrastructures</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p style="color: rgba(255,255,255,0.9); margin-top: 20px; font-style: italic;">
+                        La Division participe également à toutes les commissions ou groupes de travail où sa compétence est requise.
+                    </p>
+                </div>
+                <div class="content-visual">
+                    <div class="collab-visual">
+                        <div class="collab-circle pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section-new">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <span class="section-label">Nos Résultats</span>
+                <h3>Des chiffres qui parlent</h3>
+            </div>
+            <div class="stats-grid-new">
+                <div class="stat-card-new fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="stat-number-new">800+</div>
+                    <div class="stat-label-new">Permis délivrés/an</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card-new fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="stat-number-new">40+</div>
+                    <div class="stat-label-new">Années d'expertise</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card-new fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="stat-number-new">4</div>
+                    <div class="stat-label-new">Entités opérationnelles</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card-new fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="stat-number-new">30j</div>
+                    <div class="stat-label-new">Délai moyen traitement</div>
+                    <div class="stat-bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Direction de l'Urbanisme</h4>
+                    <p>Ville de Thiès - Sénégal</p>
+                     <!-- Carte de localisation -->
+                    <div id="footerMap"></div>
+                </div>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Plan du site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>Q3V9+RQH, Thiès</p>
+                    <p>urbanisme@ville-thies.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Direction de l'Urbanisme de Thiès - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Leaflet JS -->
+     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Script pour initialiser la carte -->
+    <script>
+        // Attendre que tout soit chargé
+        window.addEventListener('load', function() {
+            console.log('Initialisation de la carte footer...');
+            
+            setTimeout(function() {
+                try {
+                    // Vérifier que Leaflet est bien chargé
+                    if (typeof L === 'undefined') {
+                        console.error('Leaflet n\'est pas chargé !');
+                        return;
+                    }
+                    
+                    // Vérifier que l'élément existe
+                    const mapElement = document.getElementById('footerMap');
+                    if (!mapElement) {
+                        console.error('Élément #footerMap introuvable !');
+                        return;
+                    }
+                    
+                    console.log('Création de la carte...');
+                    
+                    // Coordonnées de Q3V9+RQH, Thiès
+                    const lat = 14.79503;
+                    const lng = -16.9306;
+                    
+                    // Créer la carte
+                    const footerMap = L.map('footerMap', {
+                        center: [lat, lng],
+                        zoom: 15,
+                        zoomControl: true,
+                        scrollWheelZoom: false,
+                        dragging: true,
+                        touchZoom: true,
+                        doubleClickZoom: true
+                    });
+                    
+                    console.log('Ajout du fond de carte...');
+                    
+                    // Ajouter le fond de carte
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap',
+                        maxZoom: 19
+                    }).addTo(footerMap);
+                    
+                    // Créer l'icône personnalisée
+                    const customIcon = L.divIcon({
+                        className: 'custom-footer-marker',
+                        html: `
+                            <div style="
+                                background: #ef4444;
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50% 50% 50% 0;
+                                transform: rotate(-45deg);
+                                border: 3px solid white;
+                                box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            ">
+                                <span style="
+                                    color: white;
+                                    font-size: 20px;
+                                    transform: rotate(45deg);
+                                ">🏛️</span>
+                            </div>
+                        `,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40]
+                    });
+                    
+                    // Ajouter le marker
+                    const marker = L.marker([lat, lng], { icon: customIcon }).addTo(footerMap);
+                    
+                    // Ajouter le popup
+                    marker.bindPopup(`
+                        <div style="text-align: center; padding: 8px;">
+                            <strong style="color: #1e40af; font-size: 15px;">Direction de l'Urbanisme</strong><br>
+                            <span style="color: #6b7280; font-size: 13px;">Ville de Thiès</span><br>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" 
+                               target="_blank" 
+                               style="color: #3b82f6; font-size: 12px; text-decoration: none; margin-top: 8px; display: inline-block; font-weight: bold;">
+                               📍 Ouvrir dans Google Maps →
+                            </a>
+                        </div>
+                    `).openPopup();
+                    
+                    // Ajuster la taille
+                    setTimeout(function() {
+                        footerMap.invalidateSize();
+                    }, 250);
+                    
+                    console.log('✅ Carte footer initialisée avec succès !');
+                    
+                } catch (error) {
+                    console.error('❌ Erreur lors de l\'initialisation de la carte:', error);
+                }
+            }, 500); // Attendre 500ms pour s'assurer que tout est chargé
+        });
+
+        // ================ MENU MOBILE ================ 
+function toggleMenu() {
+    const navLinks = document.getElementById('navLinks');
+    navLinks.classList.toggle('active');
+}
+
+// Fermer le menu si on clique en dehors
+document.addEventListener('click', function(event) {
+    const navLinks = document.getElementById('navLinks');
+    const menuToggle = document.querySelector('.menu-toggle');
+    
+    if (!event.target.closest('.nav-content') && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+    }
+});
+
+// ================ INTERSECTION OBSERVER POUR ANIMATIONS ================ 
+
+// Configuration de l'observer
+const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15 // L'élément doit être visible à 15% pour déclencher l'animation
+};
+
+// Callback quand un élément devient visible
+function handleIntersection(entries, observer) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            // Ajouter la classe 'visible' pour déclencher l'animation
+            entry.target.classList.add('visible');
+            
+            // Optionnel: arrêter d'observer cet élément (animation une seule fois)
+            // observer.unobserve(entry.target);
+        }
+    });
+}
+
+// Créer l'observer
+const observer = new IntersectionObserver(handleIntersection, observerOptions);
+
+// Fonction pour initialiser les animations au chargement
+function initScrollAnimations() {
+    // Sélectionner tous les éléments à animer
+    const animatedElements = document.querySelectorAll(
+        '.fade-in-up, .slide-in-left, .slide-in-right, .activity-card, .stat-card-new'
+    );
+    
+    // Observer chaque élément
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+    
+    console.log(`✅ ${animatedElements.length} éléments animés initialisés`);
+}
+
+// ================ ANIMATION DES CHIFFRES (COMPTEUR) ================ 
+
+function animateCounter(element, target, duration = 2000) {
+    const start = 0;
+    const increment = target / (duration / 16); // 60 FPS
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = formatNumber(target);
+            clearInterval(timer);
+        } else {
+            element.textContent = formatNumber(Math.floor(current));
+        }
+    }, 16);
+}
+
+function formatNumber(num) {
+    if (num >= 1000) {
+        return (num / 1000).toFixed(1).replace('.0', '') + 'k';
+    }
+    return num.toString();
+}
+
+// Observer pour les stats (compteur animé)
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+            entry.target.classList.add('counted');
+            const numberElement = entry.target.querySelector('.stat-number-new');
+            if (numberElement) {
+                const text = numberElement.textContent;
+                const number = parseInt(text.replace(/\D/g, ''));
+                if (!isNaN(number)) {
+                    numberElement.textContent = '0';
+                    setTimeout(() => {
+                        animateCounter(numberElement, number);
+                    }, 200);
+                }
+            }
+        }
+    });
+}, { threshold: 0.5 });
+
+// ================ SMOOTH SCROLL ================ 
+
+// Smooth scroll pour les liens d'ancrage
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href !== '') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});
+
+// ================ NAVBAR AU SCROLL ================ 
+
+let lastScroll = 0;
+const navbar = document.querySelector('.navbar');
+
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    // Ajouter ombre à la navbar au scroll
+    if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+});
+
+// ================ PARALLAX EFFECT (OPTIONNEL) ================ 
+
+function parallaxEffect() {
+    const parallaxElements = document.querySelectorAll('.intro-hero, .bg-gradient');
+    
+    parallaxElements.forEach(element => {
+        const scrolled = window.pageYOffset;
+        const rect = element.getBoundingClientRect();
+        
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const speed = 0.5;
+            const yPos = -(scrolled * speed);
+            element.style.backgroundPosition = `center ${yPos}px`;
+        }
+    });
+}
+
+// Activer le parallax au scroll (peut être désactivé si trop lourd)
+// window.addEventListener('scroll', parallaxEffect);
+
+// ================ INITIALISATION AU CHARGEMENT ================ 
+
+// Attendre que le DOM soit complètement chargé
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initialisation des animations...');
+    
+    // Initialiser les animations au scroll
+    initScrollAnimations();
+    
+    // Observer les stats pour l'animation des compteurs
+    const statCards = document.querySelectorAll('.stat-card-new');
+    statCards.forEach(card => {
+        statsObserver.observe(card);
+    });
+    
+    console.log('✅ Page prête !');
+});
+
+// ================ PERFORMANCE: LAZY LOADING DES IMAGES ================ 
+
+if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                if (img.dataset.src) {
+                    img.src = img.dataset.src;
+                    img.classList.add('loaded');
+                    observer.unobserve(img);
+                }
+            }
+        });
+    });
+    
+    const lazyImages = document.querySelectorAll('img[data-src]');
+    lazyImages.forEach(img => imageObserver.observe(img));
+}
+
+// ================ GESTION DES ERREURS ================ 
+
+window.addEventListener('error', function(e) {
+    console.error('Erreur détectée:', e.message);
+}, true);
+
+// ================ UTILITAIRES ================ 
+
+// Fonction pour vérifier si un élément est visible dans le viewport
+function isInViewport(element) {
+    const rect = element.getBoundingClientRect();
+    return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+}
+
+// Debounce function pour optimiser les performances
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Exemple d'utilisation du debounce pour le scroll
+// window.addEventListener('scroll', debounce(function() {
+//     console.log('Scroll event');
+// }, 100));
+document.addEventListener('DOMContentLoaded', function() {
+        const geoportailLinks = document.querySelectorAll('a[href*="geoportail"]');
+        
+        geoportailLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isLoggedIn = sessionStorage.getItem('geoportail_logged_in');
+                
+                if (isLoggedIn) {
+                    window.location.href = 'geoportail_final.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    });
+    </script>
+
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

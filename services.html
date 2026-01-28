@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Direction de l'Urbanisme de Thiès</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Styles de la modale */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 3% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            color: white;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            line-height: 1;
+            margin-top: -5px;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+            line-height: 1.8;
+            color: #374151;
+        }
+
+        .modal-body h3 {
+            color: #1e40af;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        .modal-body h4 {
+            color: #1e40af;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .modal-body ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .modal-body strong {
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+                max-height: 90vh;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Scrollbar personnalisée */
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #1e40af;
+        }
+        /* Animation bouton primaire */
+        .btn-primary {
+            display: inline-block;
+            background: white;
+            color: #1e40af;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-primary:hover {
+            background: #f0f9ff;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+         /* Carte du footer */
+        #footerMap {
+            width: 100%;
+            height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Animation du marker */
+        .custom-footer-marker {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #footerMap {
+                height: 180px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <div>
+                        <h1>Direction de l'Urbanisme</h1>
+                        <p>Région de Thiès</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="vf_plateforme.html">Gestion des Baux</a></li>
+                    <li><a href="geoportail_final.html">Géoportail</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Nos Services</h2>
+        </div>
+    </section>
+
+    <!-- Services Details -->
+    <section class="content-section">
+        <div class="container">
+            <div class="services-detail-grid">
+                <!-- Permis de Construire -->
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Demande de Permis de Construire</h3>
+                    <p>Le permis de construire est obligatoire pour toute construction nouvelle ou modification importante d'un bâtiment existant.</p> <br>
+                    <button class="btn-secondary" onclick="openModal('modalPermis')">Plus d'informations</button>
+                    <!--  <br><br>
+                    <button class="btn-secondary" onclick="alert('Formulaire de demande disponible')">Télécharger le formulaire</button>-->
+                </div>
+
+                 <!-- Autorisation de Démolir -->
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Demande d'autorisation de Démolir</h3>
+                    <p>La demande du permis de démolir au Sénégal est à déposer auprès du service chargé de l'urbanisme où se trouve le bâtiment à démolir.</p>
+                    <br>
+                    <button class="btn-secondary" onclick="openModal('modalDemolir')">Plus d'informations</button>
+                </div>
+
+                    <!-- Certificat de Conformité -->
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Certificat de Conformité</h3>
+                    <p>Permet à la fin des travaux de construction, d'attester de la conformité des réalisations par rapport à ce qui était défini dans l'autorisation de construire.</p>
+                    <br>
+                    <button class="btn-secondary" onclick="openModal('modalConformite')">Plus d'informations</button>
+                </div>
+
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Certificat d'Urbanisme</h3>
+                    <p>Le certificat d’urbanisme permet de connaître les possibilités qu’offre un terrain en vue d’un projet de construction ou d’aménagement. Il s’agit de certifier si le terrain considéré est ou n’est pas constructible et s’il peut être utilisé pour la réalisation d’une opération donnée dont le programme est formulé par le demandeur.</p>
+                    <br>
+                    <button class="btn-secondary" onclick="openModal('modalUrbanisme')">Plus d'informations</button>
+                </div>
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Branchement Sen Eau</h3>
+                    <p>Demande de raccordement au réseau d'eau potable pour les nouvelles constructions ou les bâtiments existants.</p>
+                     <br>
+                    <a href="https://www.seneau.sn/wp-content/uploads/2025/08/IS-PR-01-02-DEMANDE-DE-BRANCHEMENT.pdf" class="btn-secondary">Télécharger le formulaire</a>
+                </div>
+
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Plan d'Aménagement</h3>
+                    <p>Consultation des plans d'urbanisme, schémas directeurs et documents de planification du territoire.</p>
+                    <div class="service-info">
+                        <h4>Service</h4>
+                        <p>Consultation gratuite sur place ou sur notre géoportail</p>
+                    </div>
+                    <a href="geoportail_final.html" class="btn-secondary">Accéder au géoportail</a>
+                </div>
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon"></div>
+                    <h3>Lotissement</h3>
+                    <p>Création, modification ou régularisation de lotissements urbains conformément aux normes d'urbanisme.</p>
+                   <br>
+                   <button class="btn-secondary" onclick="openModal('modalLotissement')">Plus d'informations</button>
+                </div>
+            </div>
+
+            <!-- Documents Required -->
+            <div class="documents-section">
+                <h3>Documents à Fournir</h3>
+                <div class="documents-grid">
+                    <div class="document-card">
+                        <h4> Permis de Construire</h4>
+                        <ul>
+                            <li>✓ Titre de propriété</li>
+                            <li>✓ Extrait de plan cadastral (NICAD)</li>
+                            <li>✓ Attestation de dépôt de bail (Domaine national)</li>
+                            <li>✓ CNI</li>
+                            <li>✓ Demande adressé au maire (remplie et signée par le requérant ou son mandataire)</li>
+                            <li>✓ Fiche de renseignement</li>
+                            <li>✓ Devis Descriptif</li>
+                            <li>✓ Plan architectural (Page de garde, plan de masse, plan façade principal, plan RDC, étage courant et plan de coupe)</li>
+                            <li>✓ Le plan des fosses septiques ou l’indication du système d’évacuation vers l’égout s’il existe</li>
+                            <li>✓ Une taxe d’urbanisme (entre 1 000 et 5 000 f CFA)</li>
+                            <li>✓ Un timbre fiscal de 10 000 f CFA</li>
+                            <li>NB : Toutes ces piéces sont a photocopiés en sept (7) exemplaires</li>
+                        </ul>
+                    </div>
+
+                     <div class="document-card">
+                        <h4> Dossier de Lotissement</h4>
+                        <ul>
+                            <li>✓ Un titre d'occupation du terrain à aménager</li>
+                            <li>✓ Un plan de situation</li>
+                            <li>✓ Un extrait de plan cadastral avec les coordonnées certifiées du terrain</li>
+                            <li>✓ Un rapport justificatif du lotissement</li>
+                            <li>✓ Un modéle numérique de terrain</li>
+                            <li>✓ Les documents graphiques</li>
+                            <li>✓ Un programme des travaux</li>
+                            <li>✓ Un réglement particulier</li>
+                            <li>✓ le projet de statuts de l'association à constituer entre les acquéreurs</li>
+                        </ul>
+                    </div>
+
+                    <div class="document-card">
+                        <h4> Certificat d'Urbanisme</h4>
+                        <ul>
+                            <li>✓ Demande adressé au chef de la division régionale</li>
+                            <li>✓ Extrait de plan cadastral</li>
+                            <li>✓ Titre de propriété</li>
+                            <li>✓ CNI</li>
+                            <li>✓ Taxe d’urbanisme 5000 F</li>
+                            <li>✓ Timbre 2000 F</li>
+                        </ul>
+                    </div>
+
+                     <div class="document-card">
+                        <h4> Certificat de Conformité</h4>
+                        <ul>
+                            <li>✓ Demande adressé au chef de la division régionale</li>
+                            <li>✓ Plans architecturaux autorisés</li>
+                            <li>✓ Arrêtés d'autorisation et d'approbation (tousdeux (2) datant moins de trois (3) ans)</li>
+                            <li>✓ Plan de l'état des lieux</li>
+                            <li>✓ Taxe d’urbanisme 15.000 F</li>
+                            <li>✓ Timbre de 2000 F</li>
+                        </ul>
+                    </div>
+
+                    <div class="document-card">
+                        <h4> Autorisation de Démolir</h4>
+                        <ul>
+                            <li>✓ Demande adressé au chef de la division régionale</li>
+                            <li>✓ Titre de propriété</li>
+                            <li>✓ Extrait de plan cadastral</li>
+                            <li>✓ Plan de l'état des lieux</li>
+                            <li>✓ Taxe d’urbanisme 25.000 F</li>
+                            <li>✓ Timbre de 1000 F</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process -->
+            <div class="process-section">
+                <h3>Processus de Traitement</h3>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Dépôt du dossier</h4>
+                        <p>Remise du dossier complet à l'accueil avec récépissé</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Vérification</h4>
+                        <p>Contrôle de conformité et complétude du dossier</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Instruction</h4>
+                        <p>Examen technique et réglementaire du projet</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Décision</h4>
+                        <p>Délivrance de l'autorisation ou notification de refus</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h3>Besoin d'assistance ?</h3>
+                <p>Notre équipe est à votre disposition pour vous accompagner dans vos démarches</p>
+                <a href="contact.html" class="btn-primary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+     <!-- MODALES -->
+
+    <!-- Modale Permis de Construire -->
+    <div id="modalPermis" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeModal('modalPermis')">&times;</span>
+                <h2>📋 Permis de Construire</h2>
+            </div>
+            <div class="modal-body">
+            <p>
+                La demande d’autorisation de construire, communément appelée
+                <strong>permis de construire</strong>, est strictement encadrée par le
+                <strong>nouveau Code de l’Urbanisme du Sénégal (Loi n° 2023-20)</strong>.
+                Elle constitue une obligation légale préalable à toute opération de construction.
+            </p>
+
+            <h3>1. Définition et Obligation</h3>
+            <p>
+                L’autorisation de construire est l’acte administratif par lequel l’autorité publique
+                compétente autorise un projet de construction conformément aux lois et règlements en vigueur.
+            </p>
+            <ul>
+                <li><strong>Caractère obligatoire :</strong> Nul ne peut entreprendre une construction,
+                    quelle qu’en soit la nature, ou modifier une construction existante sans cette autorisation.
+                </li>
+                <li><strong>Portée :</strong> Cette obligation s’impose à tous : services de l’État,
+                    collectivités territoriales, concessionnaires, organismes publics ou privés,
+                    ainsi qu’aux personnes physiques.
+                </li>
+            </ul>
+
+            <h3>2. Qui peut déposer la demande ?</h3>
+            <p>La demande de permis de construire peut être déposée par :</p>
+            <ul>
+                <li>Le titulaire d’un titre d’occupation du terrain (titre foncier, bail emphytéotique,
+                    droit de superficie, etc.), son mandataire ou toute personne autorisée par lui ;
+                </li>
+                <li>Un mandataire dans le cas d’une indivision ;</li>
+                <li>Une personne bénéficiant d’une expropriation pour cause d’utilité publique ;</li>
+                <li>Plusieurs propriétaires de terrains contigus dans le cadre d’une demande groupée.</li>
+            </ul>
+
+            <h3>3. Autorités Compétentes</h3>
+            <p>Selon la nature du projet, l’autorité compétente pour délivrer le permis varie :</p>
+            <ul>
+                <li>
+                    <strong>Le Maire :</strong> Pour les dossiers courants, l’autorisation est délivrée
+                    par le maire de la commune concernée, après instruction par les services de l’urbanisme
+                    et approbation du représentant de l’État.
+                </li>
+                <li>
+                    <strong>Le Ministre chargé de l’Urbanisme :</strong> Il est seul compétent pour les projets
+                    de l’État, les services publics, les projets d’utilité publique, les missions diplomatiques
+                    et les projets à forte incidence économique ou écologique (notamment les projets industriels).
+                </li>
+            </ul>
+
+            <h3>4. Instruction et Critères d’Évaluation</h3>
+            <p>
+                Le dossier est déposé auprès de la mairie ou du Ministère chargé de l’Urbanisme.
+                Son instruction repose sur plusieurs critères :
+            </p>
+            <ul>
+                <li>
+                    <strong>Respect des documents d’urbanisme :</strong> Le projet doit être conforme
+                    aux règles du plan d’urbanisme applicable (hauteur, reculs, aspect architectural,
+                    coefficient d’occupation du sol).
+                </li>
+                <li>
+                    <strong>Exigences environnementales :</strong> Le projet doit répondre aux principes
+                    de l’habitat bioclimatique, à la protection des écosystèmes, à la réduction des émissions
+                    de gaz à effet de serre et à une bonne gestion des eaux.
+                </li>
+                <li>
+                    <strong>Conformité préalable :</strong> L’autorisation ne peut être délivrée
+                    qu’après obtention du certificat de conformité lorsque le terrain est issu
+                    d’un lotissement autorisé.
+                </li>
+            </ul>
+
+            <h3>5. Coûts (Taxes et Redevances)</h3>
+            <p>Le dépôt de la demande donne lieu au paiement de taxes au profit de l’État :</p>
+            <ul>
+                <li>
+                    <strong>Permis délivré par la collectivité :</strong>
+                    10 000 FCFA pour les dossiers simples et 50 000 FCFA pour les dossiers complexes.
+                </li>
+                <li>
+                    <strong>Permis délivré par le Ministre :</strong>
+                    500 FCFA par mètre carré de surface hors œuvre nette (SHON).
+                </li>
+            </ul>
+
+            <h3>6. Sanctions en cas de non-respect</h3>
+            <p>
+                Toute construction réalisée sans autorisation ou en violation des prescriptions légales
+                expose son auteur à de lourdes sanctions :
+            </p>
+            <ul>
+                <li>Amende allant de 100 000 à 20 000 000 FCFA ;</li>
+                <li>
+                    Pour les établissements recevant du public ou les immeubles de grande hauteur :
+                    peine d’emprisonnement de 1 à 2 ans et amende pouvant atteindre 50 000 000 FCFA ;
+                </li>
+                <li>
+                    Le tribunal peut ordonner la démolition des ouvrages irréguliers
+                    aux frais du contrevenant.
+                </li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💡 Analogie pour mieux comprendre :</strong>
+                Le permis de construire est comparable à la <strong>carte grise d’un bâtiment</strong>.
+                De la même manière qu’un véhicule ne peut circuler légalement sans prouver sa conformité
+                technique et administrative, aucune construction ne peut être édifiée sans démontrer
+                qu’elle respecte les règles d’urbanisme et de sécurité.
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Modale Autorisation de Démolir -->
+    <div id="modalDemolir" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeModal('modalDemolir')">&times;</span>
+                <h2>🏚️ Autorisation de Démolir</h2>
+            </div>
+            <div class="modal-body">
+                <p>
+                    Selon le <strong>nouveau Code de l’Urbanisme du Sénégal (Loi n° 2023-20)</strong>,
+                    l’autorisation de démolir est un acte d’urbanisme par lequel l’autorité compétente
+                    autorise la démolition totale ou partielle d’une construction.
+                </p>
+
+                <h3>1. Caractère Obligatoire</h3>
+                <p>
+                    L’autorisation de démolir est obligatoire pour toute personne physique ou morale,
+                    ainsi que pour les services publics et les concessionnaires de l’État.
+                </p>
+                <ul>
+                    <li>
+                        Elle s’impose dans toutes les agglomérations où une autorisation de construire
+                        est également exigée.
+                    </li>
+                    <li>
+                        Aucune démolition ne peut être entreprise sans cette autorisation préalable.
+                    </li>
+                </ul>
+
+                <h3>2. Personnes Habilitées à Déposer la Demande</h3>
+                <p>La demande d’autorisation de démolir peut être déposée par :</p>
+                <ul>
+                    <li>
+                        Le titulaire du titre d’occupation du terrain (tel que défini à l’article L.2),
+                        son mandataire ou toute personne dûment autorisée par lui ;
+                    </li>
+                    <li>Un mandataire dans le cas d’une indivision ;</li>
+                    <li>
+                        Une personne bénéficiant d’une expropriation pour cause d’utilité publique.
+                    </li>
+                </ul>
+
+                <h3>3. Autorités Compétentes pour la Délivrance</h3>
+                <ul>
+                    <li>
+                        <strong>Le Maire :</strong> Il est l’autorité de droit commun pour délivrer
+                        l’autorisation de démolir, après instruction du dossier par les services
+                        techniques du Ministère chargé de l’Urbanisme.
+                    </li>
+                    <li>
+                        <strong>Le Ministre chargé de l’Urbanisme :</strong> Il est seul compétent
+                        pour les projets de l’État, les services publics, les missions diplomatiques
+                        et les projets à forte incidence économique ou écologique.
+                        Il est également compétent de plein droit à l’intérieur du périmètre
+                        d’une <strong>Grande Opération d’Urbanisme (GOU)</strong> ou d’une
+                        <strong>Opération d’intérêt national</strong>.
+                    </li>
+                </ul>
+
+                <h3>4. Cas Particuliers et Restrictions</h3>
+                <ul>
+                    <li>
+                        <strong>Monuments historiques :</strong> La démolition d’immeubles classés,
+                        situés dans un secteur sauvegardé ou présentant un intérêt historique,
+                        culturel ou touristique, nécessite l’accord préalable du Ministre chargé
+                        des Sites et Monuments Historiques ou de la Culture.
+                    </li>
+                    <li>
+                        <strong>Sécurité publique :</strong> L’autorisation ne peut être refusée
+                        lorsque la démolition constitue le seul moyen de mettre fin aux menaces
+                        que l’immeuble fait peser sur la sécurité publique.
+                    </li>
+                    <li>
+                        <strong>Bâtiments menaçant ruine :</strong> Le titulaire d’un titre
+                        d’occupation qui ne procède pas à la démolition après mise en demeure
+                        s’expose à une peine d’emprisonnement de <strong>1 à 6 mois</strong>
+                        et à une amende pouvant atteindre <strong>1 000 000 FCFA</strong>.
+                    </li>
+                </ul>
+
+                <h3>5. Coûts et Formalités Post-Démolition</h3>
+                <ul>
+                    <li>
+                        <strong>Taxe :</strong> Le dépôt de la demande est soumis au paiement
+                        d’une taxe fixe de <strong>25 000 FCFA</strong> au profit de l’État.
+                    </li>
+                    <li>
+                        <strong>Certificat de démolition :</strong> À l’issue des travaux,
+                        le bénéficiaire doit déposer une déclaration de fin de travaux afin
+                        d’obtenir un certificat de démolition attestant de la réalisation
+                        régulière des travaux autorisés.
+                    </li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>💡 Analogie pour mieux comprendre :</strong>
+                    L’autorisation de démolir est comparable à un <strong>« permis d’effacement »</strong>.
+                    De la même manière qu’il est interdit de supprimer une mention officielle
+                    d’un registre public sans validation préalable, il est interdit de retirer
+                    un élément du paysage urbain sans que l’autorité compétente ne vérifie
+                    l’absence de risque pour la sécurité ou le patrimoine collectif.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+      <!-- Modale Certificat de Conformité -->
+    <div id="modalConformite" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeModal('modalConformite')">&times;</span>
+                <h2>✅ Certificat de Conformité</h2>
+            </div>
+            <div class="modal-body">
+                <p>
+                    Selon le <strong>Code de l’Urbanisme du Sénégal (Loi n° 2023-20)</strong>,
+                    le certificat de conformité est un acte d’urbanisme essentiel qui atteste
+                    que les travaux réalisés (lotissement ou construction) sont
+                    <strong>strictement conformes au projet initialement autorisé</strong>.
+                </p>
+
+                <h3>1. Pour les Opérations de Lotissement</h3>
+                <p>
+                    Le certificat de conformité constitue l’aboutissement légal de toute
+                    opération de lotissement ou d’aménagement.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Procédure :</strong> À l’achèvement des travaux de lotissement,
+                        le propriétaire, son mandataire ou la collectivité territoriale doit
+                        déposer une déclaration de fin de travaux et solliciter le certificat
+                        auprès du service de l’urbanisme ayant instruit le dossier.
+                    </li>
+                    <li>
+                        <strong>Délivrance :</strong> Le certificat est délivré par le
+                        <strong>Chef du service de l’urbanisme</strong>, après vérification de
+                        la conformité des travaux avec les prescriptions de l’autorisation
+                        d’aménager.
+                    </li>
+                    <li>
+                        <strong>Interdictions préalables :</strong> Il est strictement interdit,
+                        avant l’obtention du certificat, de :
+                        <ul>
+                            <li>faire de la publicité sur les parcelles ;</li>
+                            <li>promettre une vente ou une location ;</li>
+                            <li>percevoir une taxe ou un paiement quelconque.</li>
+                        </ul>
+                        Toute infraction est passible d’une amende allant de
+                        <strong>500 000 à 1 000 000 FCFA</strong>.
+                    </li>
+                    <li>
+                        <strong>Lien avec le permis de construire :</strong> Aucune autorisation
+                        de construire ne peut être délivrée sur un terrain issu d’un lotissement
+                        tant que celui-ci n’a pas obtenu son certificat de conformité.
+                    </li>
+                </ul>
+
+                <h3>2. Pour les Projets de Construction</h3>
+                <p>
+                    Pour les bâtiments et ouvrages, le certificat de conformité constitue
+                    une validation finale indispensable.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Ouverture au public :</strong> Pour les établissements recevant
+                        du public (ERP), le certificat de conformité est une étape préalable
+                        obligatoire à l’obtention de l’autorisation d’ouverture au public.
+                    </li>
+                    <li>
+                        <strong>Vérifications :</strong> Il atteste que les prescriptions
+                        relatives à la sécurité, à la santé et à la protection de
+                        l’environnement ont été strictement respectées.
+                    </li>
+                </ul>
+
+                <h3>3. Aspects Financiers (Taxes)</h3>
+                <p>
+                    La délivrance du certificat de conformité donne lieu au paiement de taxes
+                    au profit de l’État :
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Lotissement :</strong> Taxe équivalente à
+                        <strong>0,05 %</strong> du montant estimé de l’investissement du projet
+                        autorisé et réalisé.
+                    </li>
+                    <li>
+                        <strong>Construction classique :</strong> Taxe fixe de
+                        <strong>5 000 FCFA</strong>.
+                    </li>
+                    <li>
+                        <strong>Projets de l’État :</strong> Taxe de
+                        <strong>15 000 FCFA</strong>.
+                    </li>
+                </ul>
+
+                <h3>4. Sanctions liées à la Commercialisation</h3>
+                <p>
+                    Toute transaction immobilière effectuée sur une parcelle issue d’un
+                    lotissement dépourvu de certificat de conformité expose son auteur à :
+                </p>
+
+                <ul>
+                    <li>
+                        une peine d’emprisonnement de
+                        <strong>6 mois à 2 ans</strong> ;
+                    </li>
+                    <li>
+                        une amende comprise entre
+                        <strong>2 000 000 et 5 000 000 FCFA</strong>.
+                    </li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>💡 Analogie pour mieux comprendre :</strong>
+                    Le certificat de conformité est comparable au
+                    <strong>« contrôle technique » final d’un ouvrage</strong>.
+                    Il garantit que ce qui a été réalisé correspond exactement aux plans,
+                    aux normes de sécurité et aux engagements d’aménagement,
+                    transformant une simple construction en un espace
+                    <strong>légalement habitable et commercialisable</strong>.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+     <!-- Modale Certificat d'Urbanisme -->
+    <div id="modalUrbanisme" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeModal('modalUrbanisme')">&times;</span>
+                <h2>📄 Certificat d'Urbanisme</h2>
+            </div>
+            <div class="modal-body">
+                <p>
+                    Selon le <strong>nouveau Code de l'Urbanisme du Sénégal (Loi n° 2023-20)</strong>,
+                    le certificat d'urbanisme est un document administratif essentiel qui fige,
+                    à un moment donné, les règles applicables à un terrain déterminé.
+                </p>
+
+                <h3>1. Définition et Utilité</h3>
+                <p>
+                    Le certificat d’urbanisme est l’acte administratif qui indique :
+                </p>
+                <ul>
+                    <li>Les prescriptions d’urbanisme applicables au terrain</li>
+                    <li>Les servitudes qui l’affectent</li>
+                    <li>La destination de la zone dans laquelle il est situé</li>
+                </ul>
+
+                <p>Il a pour objectif principal de préciser si la parcelle peut :</p>
+                <ul>
+                    <li>Être affectée à la construction</li>
+                    <li>
+                        Être utilisée pour la réalisation d’une opération déterminée
+                        (programme de construction spécifique), en précisant :
+                        <ul>
+                            <li>La destination des bâtiments</li>
+                            <li>La surface de plancher autorisée</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>2. Contenu et Réserves</h3>
+                <p>
+                    Le certificat d’urbanisme tient compte :
+                </p>
+                <ul>
+                    <li>Des limitations administratives au droit de propriété</li>
+                    <li>De l’état des équipements publics existants ou prévus</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Réserve obligatoire :</strong>
+                    Lorsque la constructibilité du terrain dépend de l’avis du Ministère chargé
+                    des Monuments historiques ou des Sites classés, cette condition doit être
+                    expressément mentionnée dans le certificat sous forme de réserve.
+                </div>
+
+                <h3>3. Procédure de Délivrance</h3>
+                <ul>
+                    <li>
+                        <strong>Autorité compétente :</strong>
+                        Le certificat est délivré par le service de l’urbanisme territorialement compétent,
+                        après instruction du dossier.
+                    </li>
+                    <li>
+                        <strong>Délai :</strong>
+                        L’administration dispose d’un délai de <strong>huit (08) jours</strong>
+                        à compter de la date de dépôt de la demande.
+                    </li>
+                    <li>
+                        <strong>Coût :</strong>
+                        Le demandeur doit s’acquitter d’une taxe fixe de
+                        <strong>5 000 FCFA</strong>.
+                    </li>
+                </ul>
+
+                <h3>4. Garantie et Protection Juridique</h3>
+                <p>
+                    Le certificat d’urbanisme offre une protection juridique importante au demandeur :
+                </p>
+                <ul>
+                    <li>
+                        <strong>Droit acquis temporaire :</strong>
+                        Si une demande d’autorisation de construire est déposée dans un délai de
+                        <strong>six (06) mois</strong> suivant la délivrance du certificat, les règles
+                        d’urbanisme mentionnées ne peuvent pas être remises en cause, à condition
+                        que le projet respecte ces prescriptions.
+                    </li>
+                    <li>
+                        <strong>Prorogation :</strong>
+                        Ce délai de six mois peut être majoré si le certificat le prévoit explicitement.
+                    </li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>📸 Analogie :</strong>
+                    Le certificat d’urbanisme est comparable à une
+                    <em>« photographie juridique »</em> du terrain : il capture et fige les droits
+                    et obligations liés à une parcelle pendant une période donnée, permettant
+                    au propriétaire de planifier son projet en toute sécurité.
+                </div>
+            </div>
+
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalUrbanisme')">
+                    Fermer
+                </button>
+                <button class="btn btn-primary" onclick="openModal('modalDepotCU')">
+                    Déposer une demande
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Lotissement -->
+<div id="modalLotissement" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="close-modal" onclick="closeModal('modalLotissement')">&times;</span>
+            <h2>🏘️ Lotissement</h2>
+        </div>
+        <div class="modal-body">
+            <p>
+                Selon le <strong>nouveau Code de l'Urbanisme du Sénégal (Loi n° 2023-20)</strong>,
+                le lotissement est une opération d'aménagement majeure soumise à des règles strictes
+                de division et d'équipement du sol.
+            </p>
+
+            <h3>1. Définition et Types de Lotissement</h3>
+            <p>
+                Le lotissement est une opération ayant pour effet l’aménagement, l’équipement
+                et la division en au moins cinq (05) lots d’une ou plusieurs assiettes foncières
+                contiguës appartenant à une même personne, en vue de la vente, de la mutation
+                gratuite ou de locations.
+            </p>
+            <ul>
+                <li><strong>Lotissement à aménagement évolutif :</strong> voies carrossables, amenée d'eau et d'électricité.</li>
+                <li><strong>Lotissement à aménagement définitif :</strong> voies revêtues, réseaux d'eau, d'électricité, évacuation des eaux usées et drainage des eaux pluviales.</li>
+                <li><strong>Lotissements maraîchers :</strong> classés comme espaces d'agriculture urbaine.</li>
+            </ul>
+
+            <h3>2. L'Autorisation d'Aménager</h3>
+            <ul>
+                <li><strong>Obligation :</strong> Nul ne peut entreprendre un lotissement sans autorisation administrative. Elle s'impose aux particuliers et administrations publiques.</li>
+                <li><strong>Délivrance :</strong> Par le Ministre chargé de l'Urbanisme après instruction technique et avis de la collectivité territoriale.</li>
+                <li><strong>Condition de continuité :</strong> Tout lotissement doit être réalisé en continuité avec les agglomérations existantes.</li>
+            </ul>
+
+            <h3>3. Le Certificat de Conformité : Une Étape Cruciale</h3>
+            <ul>
+                <li><strong>Vente et publicité :</strong> Interdiction de vendre, faire de la publicité ou percevoir une taxe avant l'obtention du certificat.</li>
+                <li><strong>Permis de construire :</strong> Aucun permis de construire ne peut être délivré sur un terrain issu d'un lotissement sans certificat de conformité.</li>
+            </ul>
+
+            <h3>4. Aspects Financiers (Taxes)</h3>
+            <ul>
+                <li><strong>Taxe sur l'autorisation d'aménager :</strong> 100 000 FCFA par hectare loti.</li>
+                <li><strong>Taxe sur le certificat de conformité :</strong> 0,05 % du montant estimé de l'investissement du projet réalisé.</li>
+            </ul>
+
+            <h3>5. Sanctions et Infractions</h3>
+            <ul>
+                <li><strong>Lotissement sans autorisation :</strong> 6 mois à 2 ans de prison et amende de 5 à 20 millions FCFA.</li>
+                <li><strong>Transaction sans certificat de conformité :</strong> 6 mois à 2 ans de prison et amende de 2 à 5 millions FCFA.</li>
+                <li>Peines doublées pour les professionnels (architectes, géomètres, entrepreneurs) ayant participé à un lotissement irrégulier.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>📌 Analogie :</strong>
+                Le lotissement est comme la création d'un nouveau quartier sur une page blanche ;
+                l'autorisation d'aménager est le <em>"crayon"</em> qui dessine les rues et les réseaux,
+                tandis que le certificat de conformité est le <em>"sceau"</em> qui valide que le dessin
+                est devenu une réalité sûre et habitable, permettant enfin de passer le relais aux futurs propriétaires.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Direction de l'Urbanisme</h4>
+                    <p>Ville de Thiès - Sénégal</p>
+                     <!-- Carte de localisation -->
+                    <div id="footerMap"></div>
+                </div>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Plan du site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>Q3V9+RQH, Thiès</p>
+                    <p>urbanisme@ville-thies.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Direction de l'Urbanisme de Thiès - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Leaflet JS -->
+     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Script pour initialiser la carte -->
+    <script>
+        // Attendre que tout soit chargé
+        window.addEventListener('load', function() {
+            console.log('Initialisation de la carte footer...');
+            
+            setTimeout(function() {
+                try {
+                    // Vérifier que Leaflet est bien chargé
+                    if (typeof L === 'undefined') {
+                        console.error('Leaflet n\'est pas chargé !');
+                        return;
+                    }
+                    
+                    // Vérifier que l'élément existe
+                    const mapElement = document.getElementById('footerMap');
+                    if (!mapElement) {
+                        console.error('Élément #footerMap introuvable !');
+                        return;
+                    }
+                    
+                    console.log('Création de la carte...');
+                    
+                    // Coordonnées de Q3V9+RQH, Thiès
+                    const lat = 14.79503;
+                    const lng = -16.9306;
+                    
+                    // Créer la carte
+                    const footerMap = L.map('footerMap', {
+                        center: [lat, lng],
+                        zoom: 15,
+                        zoomControl: true,
+                        scrollWheelZoom: false,
+                        dragging: true,
+                        touchZoom: true,
+                        doubleClickZoom: true
+                    });
+                    
+                    console.log('Ajout du fond de carte...');
+                    
+                    // Ajouter le fond de carte
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap',
+                        maxZoom: 19
+                    }).addTo(footerMap);
+                    
+                    // Créer l'icône personnalisée
+                    const customIcon = L.divIcon({
+                        className: 'custom-footer-marker',
+                        html: `
+                            <div style="
+                                background: #ef4444;
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50% 50% 50% 0;
+                                transform: rotate(-45deg);
+                                border: 3px solid white;
+                                box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            ">
+                                <span style="
+                                    color: white;
+                                    font-size: 20px;
+                                    transform: rotate(45deg);
+                                ">🏛️</span>
+                            </div>
+                        `,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40]
+                    });
+                    
+                    // Ajouter le marker
+                    const marker = L.marker([lat, lng], { icon: customIcon }).addTo(footerMap);
+                    
+                    // Ajouter le popup
+                    marker.bindPopup(`
+                        <div style="text-align: center; padding: 8px;">
+                            <strong style="color: #1e40af; font-size: 15px;">Direction de l'Urbanisme</strong><br>
+                            <span style="color: #6b7280; font-size: 13px;">Ville de Thiès</span><br>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" 
+                               target="_blank" 
+                               style="color: #3b82f6; font-size: 12px; text-decoration: none; margin-top: 8px; display: inline-block; font-weight: bold;">
+                               📍 Ouvrir dans Google Maps →
+                            </a>
+                        </div>
+                    `).openPopup();
+                    
+                    // Ajuster la taille
+                    setTimeout(function() {
+                        footerMap.invalidateSize();
+                    }, 250);
+                    
+                    console.log('✅ Carte footer initialisée avec succès !');
+                    
+                } catch (error) {
+                    console.error('❌ Erreur lors de l\'initialisation de la carte:', error);
+                }
+            }, 500); // Attendre 500ms pour s'assurer que tout est chargé
+        });
+
+          // Ouvrir une modale
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // bloquer le scroll de la page
+    }
+
+    // Fermer une modale
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Fermer la modale en cliquant en dehors du contenu
+    window.addEventListener('click', function (event) {
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+
+    // Fermer avec la touche Échap
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const geoportailLinks = document.querySelectorAll('a[href*="geoportail"]');
+        
+        geoportailLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isLoggedIn = sessionStorage.getItem('geoportail_logged_in');
+                
+                if (isLoggedIn) {
+                    window.location.href = 'geoportail_final.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    });
+    </script>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

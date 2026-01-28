@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme des Baux - DRUH Thiès</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --background-color: #f8fafc;
+            --card-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-warning: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* ========== ÉCRAN DE LOGIN ========== */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff" fill-opacity="0.05" points="0,1000 1000,0 1000,1000"/></svg>');
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 48px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .entete-administratif {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .entete-administratif h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .entete-administratif h2 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+
+        .entete-administratif .separateur {
+            margin: 8px auto;
+            width: 60px;
+            height: 2px;
+            background: white;
+            opacity: 0.7;
+        }
+
+        .entete-administratif .ministere {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: #cbd5e1;
+        }
+
+        .entete-administratif .division {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.3;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo1 {
+            width: 70px;
+            height: 70px;
+            background: #1e3a8a 0%;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .logo1 i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .login-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #1e3a8a 0%;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ========== APPLICATION PRINCIPALE ========== */
+        #appScreen {
+            display: none;
+            min-height: 100vh;
+            background: var(--background-color);
+        }
+
+        /* Header */
+        .app-header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: #1e3a8a 0%;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo i {
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .brand-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            background: var(--background-color);
+            border-radius: 10px;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            background: #1e3a8a 0%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .btn-icon:hover {
+            background: #1e3a8a 0%;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--error-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .app-nav {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 14px 0;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab.active {
+            background: #1e3a8a 0%;
+            color: white;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: var(--background-color);
+            color: var(--text-primary);
+        }
+
+        /* Contenu principal */
+        .app-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 28px 24px;
+            position: relative;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cartes */
+        .card {
+            background: var(--card-color);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--primary-color);
+        }
+
+        /* Formulaire amélioré */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .input-with-icon .form-input {
+            padding-left: 42px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        .file-upload i {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Boutons améliorés */
+        .button-group {
+            display: flex;
+            gap: 14px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-warning {
+            background: var(--gradient-warning);
+            color: white;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--background-color);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #c1121f);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Statistiques */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.3rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Tableaux */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .data-table th {
+            background: #1e3a8a 0%;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary-dark);
+            font-size: 0.9rem;
+        }
+
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.88rem;
+        }
+
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 18px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* Barre de recherche */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-input .form-input {
+            padding-left: 42px;
+        }
+
+        /* Filtres par année */
+        .year-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .year-filter {
+            padding: 6px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .year-filter.active {
+            background: #1e3a8a 0%;
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .year-filter:hover {
+            border-color: var(--primary-color);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        /* Copyright */
+        .copyright {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 28px 20px;
+                margin: 16px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                width: 100%;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .year-filters {
+                justify-content: center;
+            }
+
+            .copyright {
+                position: static;
+                margin-top: 16px;
+                text-align: center;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 16px;
+            }
+        }
+
+        /* Animations supplémentaires */
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Entête administratif dans l'app */
+        .app-entete-administratif {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .app-entete-administratif h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .app-entete-administratif h2 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+
+        .app-entete-administratif .separateur {
+            margin: 6px auto;
+            width: 50px;
+            height: 2px;
+            background: white;
+            opacity: 0.7;
+        }
+
+        .app-entete-administratif .ministere {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            color: #cbd5e1;
+        }
+
+        .app-entete-administratif .division {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            line-height: 1.2;
+        }
+
+        #tableDossiers {
+    display: none;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <div>
+                        <h1>Direction de l'Urbanisme</h1>
+                        <p>Région de Thiès</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="services.html" >Services</a></li>
+                    <li><a href="vf_plateforme.html" class="active">Gestion des Baux</a></li>
+                    <li><a href="geoportail_final.html">Géoportail</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Écran de Login -->
+    <div id="authScreen" class="login-container">
+        <div class="login-card">
+            <!-- Entête administratif -->
+            <div class="entete-administratif">
+                <h1>REPUBLIQUE DU SENEGAL</h1>
+                <h2>Un Peuple – Un But – Une Foi</h2>
+                <div class="separateur"></div>
+                <div class="ministere">-MUCTAT-</div>
+                <div class="ministere">Ministère de l'Urbanisme, des Collectivités Territoriales et de l'Aménagement des Territoires</div>
+                <div class="separateur"></div>
+                <div class="division">Division Régionale de l'Urbanisme, du Logement et de<br>L'Hygiène Publique de Thiès</div>
+            </div>
+
+            <div class="login-header">
+                <div class="logo1">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h1>Plateforme des Baux</h1>
+                <p>DRUH Thiès - NAS URBANISME</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i> Sélectionnez votre profil
+                    </label>
+                    <select id="loginEmail" class="form-select">
+                        <option value="">Choisissez votre identité...</option>
+                        <option value="admin@DRUH.sn">👑 Administrateur Système</option>
+                        <option value="dia@DRUH.sn">👩‍💼 Mme Dia - Agent</option>
+                        <option value="sakho@DRUH.sn">👩‍💼 Mme Sakho - Agent</option>
+                        <option value="guisse@DRUH.sn">👩‍💼 Mme Guisse - Agent</option>
+                        <option value="mbaye@DRUH.sn">👩‍💼 Mme Mbaye - Agent</option>
+                        <option value="urbanisme@DRUH.sn">🏢 Service Urbanisme</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Mot de passe
+                    </label>
+                    <div class="password-container">
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Votre mot de passe sécurisé">
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" onclick="login()" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Se Connecter
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p><i class="fas fa-network-wired"></i> Connecté à : <strong>\\NAS-URBANISME</strong></p>
+                <p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">
+                    Version 3.1 • Sécurisé par DRUH Thiès
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Principale -->
+    <div id="appScreen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Plateforme des Baux</h1>
+                        <p>DRUH Thiès - Gestion Centralisée</p>
+                    </div>
+                </div>
+
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <div>
+                            <div id="userWelcome">Bienvenue, Utilisateur</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">
+                                <i class="fas fa-network-wired"></i> NAS-URBANISME
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="header-actions">
+                        <button onclick="toggleNotifications()" class="btn-icon">
+                            <i class="fas fa-bell"></i>
+                            <span id="notificationCount" class="notification-badge">0</span>
+                        </button>
+                        <button onclick="openJournal()" class="btn-icon" id="btnJournal" style="display: none;">
+                            <i class="fas fa-history"></i>
+                        </button>
+                        <button onclick="exporterBaseDonnees()" class="btn-icon" title="Exporter la base de données">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button onclick="logout()" class="btn-icon">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <div class="nav-container">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="openTab('saisie')">
+                        <i class="fas fa-plus-circle"></i> Nouvelle Saisie
+                    </button>
+                    <button class="nav-tab" onclick="openTab('historique')">
+                        <i class="fas fa-history"></i> Historique
+                    </button>
+                    <button class="nav-tab" onclick="openTab('base-donnees')">
+                        <i class="fas fa-database"></i> Base de Données
+                    </button>
+                </div>
+            </div>
+
+            <div id="tableDossiers">
+            <table>
+            <thead>
+                <tr>
+                <th>Référence</th>
+                <th>Nom & Prénom</th>
+                <th>Commune</th>
+                <th>Statut</th>
+                <th>Date création</th>
+                </tr>
+            </thead>
+            <tbody id="listeDossiers">
+                <!-- Les dossiers seront injectés ici -->
+            </tbody>
+            </table>
+            </div>
+
+        </nav>
+
+        <!-- Contenu Principal -->
+        <main class="app-main">
+            <!-- Copyright -->
+            <div class="copyright">
+                © BGM, 2026
+            </div>
+
+            <!-- Panneau de Notifications -->
+            <div id="notificationPanel" class="card" style="display: none; position: absolute; right: 24px; top: 100px; width: 380px; z-index: 1000;">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-bell"></i> Notifications</h3>
+                    <button onclick="toggleNotifications()" class="btn-icon" style="margin-left: auto;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="notificationList">
+                    <!-- Notifications dynamiques -->
+                </div>
+            </div>
+
+            <!-- Onglet Nouvelle Saisie -->
+            <div id="saisie" class="tab-content active">
+                <!-- Entête administratif -->
+                <div class="app-entete-administratif">
+                    <h1>REPUBLIQUE DU SENEGAL</h1>
+                    <h2>Un Peuple – Un But – Une Foi</h2>
+                    <div class="separateur"></div>
+                    <div class="ministere">-MUCTAT-</div>
+                    <div class="ministere">Ministère de l'Urbanisme, des Collectivités Territoriales et de l'Aménagement des Territoires</div>
+                    <div class="separateur"></div>
+                    <div class="division">Division Régionale de l'Urbanisme, du Logement et de<br>L'Hygiène Publique de Thiès</div>
+                </div>
+
+                <!-- Statistiques -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-file-alt" style="color: white;"></i>
+                        </div>
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">Total Dossiers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-check-circle" style="color: white;"></i>
+                        </div>
+                        <div class="stat-value" id="statFavorables">0</div>
+                        <div class="stat-label">Avis Favorables</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-exclamation-triangle" style="color: white;"></i>
+                        </div>
+                        <div class="stat-value" id="statReserves">0</div>
+                        <div class="stat-label">Avis Réservés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ff6b6b, #c1121f);">
+                            <i class="fas fa-times-circle" style="color: white;"></i>
+                        </div>
+                        <div class="stat-value" id="statDefavorables">0</div>
+                        <div class="stat-label">Avis Défavorables</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ffd89b, #19547b);">
+                            <i class="fas fa-clock" style="color: white;"></i>
+                        </div>
+                        <div class="stat-value" id="statEnAttente">0</div>
+                        <div class="stat-label">En Attente</div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Saisie -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-edit"></i> Nouvelle Demande de Bail</h2>
+                    </div>
+
+                    <form id="bailForm">
+                        <!-- Section Informations du Terrain -->
+                        <div class="form-section">
+                            <h3 class="section-title"><i class="fas fa-map-marked-alt"></i> Informations du Terrain</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Commune</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-city input-icon"></i>
+                                        <input list="communes_liste" id="commune" class="form-input" placeholder="Sélectionnez la commune" required>
+                                    </div>
+                                    <datalist id="communes_liste">
+                                        <option value="Thiès Nord">
+                                        <option value="Thiès Est">
+                                        <option value="Thiès Ouest">
+                                        <option value="Khombole">
+                                        <option value="Pout">
+                                        <option value="Kayar">
+                                        <option value="Fandène">
+                                        <option value="Keur Moussa">
+                                        <option value="Notto">
+                                        <option value="Tassette">
+                                        <option value="Thiénaba">
+                                        <option value="Touba Toul">
+                                        <option value="N'diéyène Sirakh">
+                                        <option value="N'Goundiane">
+                                        <option value="Diender Guédji">
+                                    </datalist>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Lotissement</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-map input-icon"></i>
+                                        <input list="lotissements_liste" id="lotissement" class="form-input" placeholder="Nom du lotissement" required>
+                                    </div>
+                                    <datalist id="lotissements_liste">
+                                        <option value="HL">
+                                        <option value="NGUINTH">
+                                        <option value="THIAPPONG">
+                                        <option value="THIONAKH">
+                                        <option value="PETIT THIALY">
+                                        <option value="GRAND THIALY">
+                                        <option value="CIDCADUR">
+                                        <option value="Route de Mont Rolland">
+                                        <option value="Mont-Rolland Complémentaire">
+                                        <option value="Zac Nord Nguinth">
+                                        <option value="Route de Mont Rolland I">
+                                        <option value="Thionakh Complémentaire">
+                                        <option value="Ngaye Diarra">
+                                        <option value="Aynina FALL">
+                                        <option value="EX 10ème RIAOM">
+                                        <option value="Ndiobène">
+                                        <option value="Gare routière">
+                                        <option value="Est Zac de Nguinth">
+                                        <option value="Route de Mont-Rolland Extension">
+                                        <option value="Petit Thialy">
+                                        <option value="Environs MAC">
+                                        <option value="Zac Nord Nguinth 3ème tranche">
+                                        <option value="Zac Nord Nguinth 2ème tranche">
+                                        <option value="Zac Nord Nguinth 1ère tranche">
+                                        <option value="Zone Industielle">
+                                        <option value="Petit Thialy Extension">
+                                        <option value="Daral peulh II">
+                                        <option value="Route de Dakar II">
+                                        <option value="Cooperative des Travailleurs de levage">
+                                        <option value="Zone Sud ZAC Nord Nguinth">
+                                        <option value="Dara Peuih 1">
+                                        <option value="Médina FALL">
+                                        <option value="Route de piakhag">
+                                        <option value="Diassap VEN">
+                                    </datalist>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Numéro du Lot</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-hashtag input-icon"></i>
+                                        <input type="text" id="numero_lot" class="form-input" placeholder="N° du lot" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Superficie</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-ruler-combined input-icon"></i>
+                                        <input type="text" id="superficie" class="form-input" placeholder="ex: 2a00ca" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Titre ou Domaine</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-landmark input-icon"></i>
+                                        <input type="text" id="titre_domaine" class="form-input" placeholder="TF, TNI, TI, TN, NI..." required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Usage prévu</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-building input-icon"></i>
+                                        <input list="usages_liste" id="usage" class="form-input" placeholder="Type d'usage" required>
+                                    </div>
+                                    <datalist id="usages_liste">
+                                        <option value="d'Habitation">
+                                        <option value="agricole">
+                                        <option value="de commerce">
+                                        <option value="mixte">
+                                    </datalist>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section Demandeur -->
+                        <div class="form-section">
+                            <h3 class="section-title"><i class="fas fa-user-tie"></i> Informations du Demandeur</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Civilité</label>
+                                    <select id="civilite" class="form-select" required>
+                                        <option value="">Sélectionnez</option>
+                                        <option value="Monsieur">Monsieur</option>
+                                        <option value="Madame">Madame</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Nom et Prénoms</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-signature input-icon"></i>
+                                        <input type="text" id="nom_prenom" class="form-input" placeholder="Nom complet du demandeur" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Référence V/L</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-file-contract input-icon"></i>
+                                            <input type="text" id="reference" class="form-input" placeholder="0001840" required>
+                                        </div>
+                                        <small style="color: var(--text-secondary); margin-top: 4px; display: block;">
+                                            Suffixe "/MFB/DGID/CSF-TH/BDOM" ajouté automatiquement
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Date de référence</label>
+                                        <input type="date" id="date_reference" class="form-input" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section Avis -->
+                        <div class="form-section">
+                            <h3 class="section-title"><i class="fas fa-clipboard-check"></i> Avis et Observations</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Observation</label>
+                                    <select id="observation" class="form-select" required>
+                                        <option value="">Sélectionnez</option>
+                                        <option value="Aucune objection">✅ Aucune objection</option>
+                                        <option value="Une objection">⚠️ Une objection</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Motif d'objection</label>
+                                    <textarea id="motif" class="form-input" rows="3" placeholder="Détail du motif en cas d'objection..." style="resize: vertical;"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Avis final</label>
+                                    <select id="avis" class="form-select" required>
+                                        <option value="">Sélectionnez</option>
+                                        <option value="Favorable">✅ Favorable</option>
+                                        <option value="Réservé">⚠️ Réservé</option>
+                                        <option value="Défavorable">❌ Défavorable</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Document scanné</label>
+                                    <div class="file-upload" onclick="document.getElementById('file_scan').click()">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p style="margin-bottom: 8px; font-weight: 600;">Glissez-déposez ou cliquez pour uploader</p>
+                                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Fichiers PDF, JPG, PNG (Max. 10MB)</p>
+                                    </div>
+                                    <input type="file" id="file_scan" name="scan" accept=".pdf,.jpg,.png">
+                                    <input type="text" id="chemin_scan" class="form-input" style="margin-top: 10px;" placeholder="Aucun fichier sélectionné" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="button-group">
+                            <button type="button" id="btn_sauvegarder" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Sauvegarder & Nouveau
+                            </button>
+                            <button type="button" id="btn_generer_word" class="btn btn-success">
+                                <i class="fas fa-file-word"></i> Générer Lettre Word
+                            </button>
+                            <button type="button" id="btn_ouvrir_scan" class="btn btn-secondary">
+                                <i class="fas fa-folder-open"></i> Ouvrir Scan
+                            </button>
+                            <button type="button" id="btn_nouveau" class="btn btn-secondary">
+                                <i class="fas fa-plus"></i> Nouveau Formulaire
+                            </button>
+                            <button type="button" id="btn_charger_dossier" class="btn btn-warning" style="display: none;">
+                                <i class="fas fa-folder-open"></i> Charger un Dossier
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Onglet Historique -->
+            <div id="historique" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-history"></i> Historique des Dossiers</h2>
+                        <div class="search-container">
+                            <div class="search-input">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchHistorique" class="form-input" placeholder="Rechercher par référence, nom, commune...">
+                            </div>
+                            <button onclick="rechercherHistorique()" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Rechercher
+                            </button>
+                            <button onclick="reinitialiserRecherche()" class="btn btn-secondary">
+                                <i class="fas fa-refresh"></i> Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Filtres par année -->
+                    <div class="year-filters" id="yearFilters">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Référence</th>
+                                    <th>Demandeur</th>
+                                    <th>Commune</th>
+                                    <th>Lotissement</th>
+                                    <th>Date</th>
+                                    <th>Avis</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historiqueTable">
+                                <!-- Données chargées dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onglet Base de Données -->
+            <div id="base-donnees" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-database"></i> Base de Données Complète</h2>
+                        <div class="search-container">
+                            <div class="search-input">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchDatabase" class="form-input" placeholder="Rechercher dans tous les champs...">
+                            </div>
+                            <button onclick="rechercherDatabase()" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Rechercher
+                            </button>
+                            <button onclick="reinitialiserRechercheDB()" class="btn btn-secondary">
+                                <i class="fas fa-refresh"></i> Réinitialiser
+                            </button>
+                            <button onclick="exporterBaseDonnees()" class="btn btn-success">
+                                <i class="fas fa-download"></i> Exporter CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Référence</th>
+                                    <th>Nom Demandeur</th>
+                                    <th>Commune</th>
+                                    <th>Lotissement</th>
+                                    <th>Superficie</th>
+                                    <th>Avis</th>
+                                    <th>Date Création</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="databaseTable">
+                                <!-- Données chargées dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Journal d'Activités -->
+    <div id="journalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-history"></i> Journal d'Activités</h3>
+                <button class="close-modal" onclick="fermerJournal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mot de passe administrateur</label>
+                <input type="password" id="journalPassword" class="form-input" placeholder="urbanisme@thies">
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date/Heure</th>
+                            <th>Utilisateur</th>
+                            <th>Action</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="journalTable">
+                        <!-- Données chargées dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Modification -->
+    <div id="modificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-edit"></i> Modifier le Dossier</h3>
+                <button class="close-modal" onclick="fermerModification()">&times;</button>
+            </div>
+            <div id="modificationForm">
+                <!-- Formulaire de modification chargé dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Charger Dossier -->
+    <div id="chargerDossierModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-folder-open"></i> Charger un Dossier Existant</h3>
+                <button class="close-modal" onclick="fermerChargerDossier()">&times;</button>
+            </div>
+            <div class="search-container">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchChargerDossier" class="form-input" placeholder="Rechercher par référence, nom...">
+                </div>
+                <button onclick="rechercherDossiersPourChargement()" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Rechercher
+                </button>
+            </div>
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Demandeur</th>
+                            <th>Commune</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chargerDossierTable">
+                        <!-- Données chargées dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CORRECTION DES UTILISATEURS ====================
+        const UTILISATEURS_PREDEFINIS = [
+            {
+                id: '1',
+                nom: 'Administrateur',
+                email: 'admin@DRUH.sn',
+                password: 'admin123',
+                role: 'admin',
+                dateCreation: new Date().toISOString()
+            },
+            {
+                id: '2',
+                nom: 'Mme Dia',
+                email: 'dia@DRUH.sn',
+                password: 'motdepasse123',
+                role: 'user',
+                dateCreation: new Date().toISOString()
+            },
+            {
+                id: '3',
+                nom: 'Mme Sakho',
+                email: 'sakho@DRUH.sn',
+                password: 'sakho123',
+                role: 'user',
+                dateCreation: new Date().toISOString()
+            },
+            {
+                id: '4',
+                nom: 'Mme Guisse',
+                email: 'guisse@DRUH.sn',
+                password: 'guisse123',
+                role: 'user',
+                dateCreation: new Date().toISOString()
+            },
+            {
+                id: '5',
+                nom: 'Mme Mbaye',
+                email: 'mbaye@DRUH.sn',
+                password: 'mbaye123',
+                role: 'user',
+                dateCreation: new Date().toISOString()
+            },
+            {
+                id: '6',
+                nom: 'Service Urbanisme',
+                email: 'urbanisme@DRUH.sn',
+                password: 'urbanisme123',
+                role: 'user',
+                dateCreation: new Date().toISOString()
+            }
+        ];
+
+        const MOT_DE_PASSE_JOURNAL = "urbanisme@thies";
+
+        let currentUser = null;
+        let allUsers = [];
+        let allDossiers = [];
+        let journalActivites = [];
+        let notifications = [];
+        let currentEditingDossier = null;
+        let currentYearFilter = 'all';
+        let currentDossierCharge = null;
+
+        // ==================== FONCTIONS UTILITAIRES ====================
+        function formaterDateFrancais(dateString) {
+            const date = new Date(dateString);
+            const options = { day: '2-digit', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('fr-FR', options);
+        }
+
+        function formaterDatePourInput(dateString) {
+            const date = new Date(dateString);
+            return date.toISOString().split('T')[0];
+        }
+
+        // ==================== INITIALISATION ====================
+        function initialiserDonnees() {
+            // Charger les utilisateurs
+            const usersStorage = localStorage.getItem('DRUH_users');
+            if (!usersStorage) {
+                allUsers = UTILISATEURS_PREDEFINIS;
+                localStorage.setItem('DRUH_users', JSON.stringify(allUsers));
+            } else {
+                allUsers = JSON.parse(usersStorage);
+            }
+
+            // Charger les dossiers
+            const dossiersStorage = localStorage.getItem('DRUH_dossiers');
+            allDossiers = dossiersStorage ? JSON.parse(dossiersStorage) : [];
+
+            // Charger le journal
+            const journalStorage = localStorage.getItem('DRUH_journal');
+            journalActivites = journalStorage ? JSON.parse(journalStorage) : [];
+
+            // Charger les notifications
+            const notificationsStorage = localStorage.getItem('DRUH_notifications');
+            notifications = notificationsStorage ? JSON.parse(notificationsStorage) : [];
+
+            console.log('✅ Données initialisées:', {
+                utilisateurs: allUsers.length,
+                dossiers: allDossiers.length,
+                journal: journalActivites.length,
+                notifications: notifications.length
+            });
+        }
+
+        // ==================== GESTION DES MOTS DE PASSE ====================
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('loginPassword');
+            const toggleButton = document.querySelector('.toggle-password i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleButton.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleButton.className = 'fas fa-eye';
+            }
+        }
+
+        // ==================== FONCTIONS D'INTERFACE ====================
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email) {
+                showToast('Veuillez sélectionner un utilisateur', 'warning');
+                document.getElementById('loginEmail').focus();
+                return;
+            }
+
+            if (!password) {
+                showToast('Veuillez saisir votre mot de passe', 'warning');
+                document.getElementById('loginPassword').focus();
+                return;
+            }
+
+            const user = allUsers.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('DRUH_session', JSON.stringify(user));
+                
+                // Journalisation
+                ajouterEntreeJournal('connexion', `Connexion de ${user.nom}`);
+                
+                // Animation de transition
+                document.getElementById('authScreen').style.opacity = '0';
+                document.getElementById('authScreen').style.transform = 'scale(0.9)';
+                
+                setTimeout(() => {
+                    document.getElementById('authScreen').style.display = 'none';
+                    document.getElementById('appScreen').style.display = 'block';
+                    showApp();
+                }, 500);
+                
+            } else {
+                showToast('Mot de passe incorrect', 'error');
+                document.getElementById('loginPassword').classList.add('shake');
+                document.getElementById('loginPassword').style.borderColor = 'var(--error-color)';
+                setTimeout(() => {
+                    document.getElementById('loginPassword').classList.remove('shake');
+                }, 500);
+            }
+        }
+
+        async function showApp() {
+    document.getElementById('userWelcome').textContent = `Bienvenue, ${currentUser.nom}`;
+    document.getElementById('userAvatar').textContent = currentUser.nom.charAt(0);
+    
+    if (currentUser.role === 'admin') {
+        document.getElementById('btnJournal').style.display = 'flex';
+    }
+    
+    // Afficher le bouton "Charger un Dossier"
+    document.getElementById('btn_charger_dossier').style.display = 'flex';
+    
+    // Initialiser les événements
+    initialiserEvenementsFormulaire();
+    
+    // 🔑 CORRECTION : Charger les dossiers depuis le serveur
+    await chargerDossiers();
+    
+    // Charger les autres données
+    chargerHistorique();
+    chargerBaseDonnees();
+    mettreAJourNotifications();
+    genererFiltresAnnee();
+    
+    showToast(`Connexion réussie - ${allDossiers.length} dossiers chargés`, 'success');
+}
+
+        function logout() {
+            if (currentUser) {
+                ajouterEntreeJournal('connexion', `Déconnexion de ${currentUser.nom}`);
+            }
+            
+            currentUser = null;
+            localStorage.removeItem('DRUH_session');
+            
+            document.getElementById('appScreen').style.display = 'none';
+            document.getElementById('authScreen').style.display = 'flex';
+            document.getElementById('authScreen').style.opacity = '1';
+            document.getElementById('authScreen').style.transform = 'scale(1)';
+            
+            // Réinitialiser le formulaire de login
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginPassword').style.borderColor = '';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 16px 20px;
+                border-radius: 12px;
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                background: ${type === 'success' ? 'var(--success-color)' : type === 'error' ? 'var(--error-color)' : type === 'warning' ? 'var(--warning-color)' : 'var(--primary-color)'};
+                box-shadow: var(--shadow-lg);
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 400px;
+            `;
+            
+            const icon = type === 'success' ? 'fas fa-check-circle' : 
+                        type === 'error' ? 'fas fa-exclamation-circle' : 
+                        type === 'warning' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.style.transform = 'translateX(0)', 100);
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 4000);
+        }
+
+        // ==================== GESTION DES ONGLETS ====================
+        function openTab(tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('nav-tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            if (tabName === 'base-donnees') {
+                chargerBaseDonnees();
+            } else if (tabName === 'historique') {
+                chargerHistorique();
+            }
+        }
+
+       async function chargerDossiers() {
+    const response = await fetch('http://192.168.1.7/urbanisme/api/get_dossiers.php');
+    const dossiers = await response.json();
+
+    if (dossiers.error) {
+        showToast('Erreur: ' + dossiers.error, 'error');
+        return;
+    }
+
+    // Mettre à jour la variable globale
+    allDossiers = dossiers;
+
+    // 🔑 DÉBOGAGE
+    console.log('Dossiers chargés:', allDossiers.length);
+    console.log('Premier dossier:', allDossiers[0]);
+    console.log('Type ID premier dossier:', typeof allDossiers[0]?.id);
+
+    // 🔑 CORRECTION : Appeler mettreAJourStatistiques()
+    mettreAJourStatistiques();
+
+    // Mettre à jour l'interface
+    const table = document.getElementById('listeDossiers');
+    if (table) {
+        table.innerHTML = "";
+        allDossiers.forEach(d => {
+            table.innerHTML += `
+                <tr>
+                    <td>${d.reference}</td>
+                    <td>${d.nom_prenom}</td>
+                    <td>${d.commune}</td>
+                    <td>${d.avis}</td>
+                    <td>${d.statut_document}</td>
+                </tr>
+            `;
+        });
+    }
+}
+
+        // ==================== FONCTIONS PRINCIPALES ====================
+       async function sauvegarderDossier() {
+    if (!currentUser) {
+        showToast('Veuillez vous connecter', 'error');
+        return;
+    }
+
+    const formulaire = document.getElementById('bailForm');
+    if (!formulaire.checkValidity()) {
+        showToast('Veuillez remplir tous les champs obligatoires', 'warning');
+        formulaire.reportValidity();
+        return;
+    }
+
+    const nouveauDossier = {
+        id: currentDossierCharge ? currentDossierCharge.id.toString() : Date.now().toString(),
+        reference: document.getElementById('reference').value + '/MFB/DGID/CSF-TH/BDOM',
+        nom_prenom: document.getElementById('nom_prenom').value,
+        civilite: document.getElementById('civilite').value,
+        commune: document.getElementById('commune').value,
+        lotissement: document.getElementById('lotissement').value,
+        numero_lot: document.getElementById('numero_lot').value,
+        superficie: document.getElementById('superficie').value,
+        titre_domaine: document.getElementById('titre_domaine').value,
+        usage: document.getElementById('usage').value,
+        date_reference: document.getElementById('date_reference').value,
+        observation: document.getElementById('observation').value,
+        motif: document.getElementById('motif').value,
+        avis: document.getElementById('avis').value,
+        chemin_scan: document.getElementById('chemin_scan').value,
+        statut_document: 'en_attente',
+        createur: currentUser.nom,
+        createurId: currentUser.id,
+        date_creation: currentDossierCharge ? currentDossierCharge.date_creation : new Date().toISOString(),
+        date_modification: new Date().toISOString()
+    };
+
+    console.log('📤 Envoi dossier:', nouveauDossier);
+
+    try {
+        const response = await fetch('http://192.168.1.7/urbanisme/api/save_dossier.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nouveauDossier)
+        });
+
+        // 🔑 Vérifier le type de contenu de la réponse
+        const contentType = response.headers.get('content-type');
+        console.log('📥 Content-Type reçu:', contentType);
+
+        if (!contentType || !contentType.includes('application/json')) {
+            const textResponse = await response.text();
+            console.error('❌ Réponse non-JSON:', textResponse);
+            throw new Error('Le serveur a retourné une erreur. Vérifiez les logs PHP.');
+        }
+
+        const result = await response.json();
+        console.log('📥 Résultat:', result);
+
+        if (result.success) {
+            if (!currentDossierCharge) {
+                const idDossier = result.id ? result.id.toString() : nouveauDossier.id;
+                creerNotification(idDossier, nouveauDossier.reference, 'Nouveau dossier créé - En attente de génération de document');
+            }
+
+            ajouterEntreeJournal(
+                currentDossierCharge ? 'modification' : 'creation',
+                `${currentDossierCharge ? 'Dossier modifié' : 'Nouveau dossier créé'}: ${nouveauDossier.reference}`,
+                nouveauDossier.id
+            );
+
+            await chargerDossiers();
+            chargerHistorique();
+            chargerBaseDonnees();
+            mettreAJourNotifications();
+            nouveauFormulaire();
+            genererFiltresAnnee();
+
+            showToast(`Dossier ${currentDossierCharge ? 'modifié' : 'sauvegardé'} avec succès!`, 'success');
+        } else {
+            showToast('Erreur: ' + result.error, 'error');
+        }
+    } catch (err) {
+        console.error('❌ Erreur complète:', err);
+        showToast('Erreur serveur: ' + err.message, 'error');
+    }
+}
+
+
+        async function genererLettreWord(dossierId = null) {
+            if (!currentUser) {
+                showToast('Veuillez vous connecter', 'error');
+                return;
+            }
+
+            // Recharger d'abord les dossiers
+            await chargerDossiers();
+
+            let dossier;
+            // Si on reçoit directement un objet dossier, l'utiliser tel quel
+            if (dossierId && typeof dossierId === 'object') {
+                dossier = dossierId;
+            } else if (dossierId) {
+                // Accepter aussi un id passé en string ou number
+                dossier = allDossiers.find(d => d.id.toString() === dossierId.toString());
+        
+                if (!dossier) {
+                    console.error('Dossier non trouvé. ID recherché:', dossierId);
+                    console.log('IDs disponibles:', allDossiers.map(d => d.id));
+                    showToast('Dossier non trouvé dans la base', 'error');
+                    return;
+                }
+            } else {
+                // Génération depuis le formulaire
+                const reference = document.getElementById('reference').value;
+                if (!reference) {
+                    showToast('Veuillez d\'abord remplir le formulaire', 'warning');
+                    return;
+                }
+        
+                const referenceComplete = reference + '/MFB/DGID/CSF-TH/BDOM';
+                dossier = allDossiers.find(d => d.reference === referenceComplete);
+        
+                if (!dossier) {
+                    console.error('Dossier non trouvé. Référence recherchée:', referenceComplete);
+                    showToast('Veuillez d\'abord sauvegarder le dossier', 'warning');
+                    return;
+                }
+            }
+
+            console.log('Dossier trouvé pour génération Word:', dossier);
+
+            // Générer le contenu Word selon le modèle
+            genererDocumentWord(dossier);
+
+    // Mettre à jour le statut sur le serveur
+    try {
+        const response = await fetch('http://192.168.1.7/urbanisme/api/update_statut.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id: dossier.id,
+                statut_document: 'genere',
+                date_generation: new Date().toISOString()
+            })
+        });
+        
+        const result = await response.json();
+        if (!result.success) {
+            console.error('Erreur mise à jour statut:', result.error);
+        }
+    } catch (err) {
+        console.error('Erreur mise à jour statut:', err);
+    }
+
+    // Supprimer la notification correspondante
+    supprimerNotification(dossier.id.toString());
+
+    // Journalisation
+    ajouterEntreeJournal('generation', `Lettre Word générée pour ${dossier.reference}`, dossier.id.toString());
+
+    // Recharger les données
+    await chargerDossiers();
+    chargerHistorique();
+    mettreAJourNotifications();
+
+    showToast(`Lettre Word générée pour ${dossier.reference}`, 'success');
+}
+
+        function genererDocumentWord(dossier) {
+            // Créer un contenu pour le QR code - seulement le motif s'il y en a
+            let qrContent = `
+Requérant: ${dossier.nom_prenom}
+Lot: ${dossier.numero_lot}
+Commune: ${dossier.commune}
+Lotissement: ${dossier.lotissement}
+            `.trim();
+
+            // Ajouter le motif seulement s'il y a une objection
+            if (dossier.observation === 'Une objection' && dossier.motif) {
+                qrContent += `\nMotif: ${dossier.motif}`;
+            }
+
+            // Générer le QR code en base64
+            const qrCodeCanvas = document.createElement('canvas');
+            QRCode.toCanvas(qrCodeCanvas, qrContent, {
+                width: 120, // QR code plus grand
+                margin: 0, // Pas de marge
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error('Erreur génération QR code:', error);
+                    return;
+                }
+
+                // Convertir le canvas en image base64
+                const qrCodeDataURL = qrCodeCanvas.toDataURL('image/png');
+
+                // Construction du contenu HTML selon le modèle fourni avec Times New Roman
+                const content = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <style>
+                            body {
+                                font-family: 'Times New Roman', Times, serif;
+                                line-height: 1.4;
+                                margin: 40px;
+                                font-size: 12pt;
+                            }
+                            .qr-code {
+                                float: right;
+                                margin-left: 20px;
+                                margin-top: 0;
+                                text-align: center;
+                            }
+                            .subject {
+                                font-weight: bold;
+                                margin: 15px 0;
+                                clear: both;
+                            }
+                            .reference {
+                                margin: 15px 0;
+                            }
+                            .content {
+                                margin: 20px 0;
+                                text-align: justify;
+                            }
+                            .signature {
+                                margin-top: 40px; /* Espace réduit */
+                                text-align: left;
+                            }
+                            .entete-document {
+                                text-align: center;
+                                margin-bottom: 30px;
+                                border-bottom: 2px solid #000;
+                                padding-bottom: 10px;
+                            }
+                            .entete-document h1 {
+                                font-size: 14pt;
+                                font-weight: bold;
+                                margin: 5px 0;
+                            }
+                            .entete-document h2 {
+                                font-size: 12pt;
+                                margin: 3px 0;
+                            }
+                            .separateur-doc {
+                                margin: 8px auto;
+                                width: 80px;
+                                height: 1px;
+                                background: #000;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <!-- Entête administratif -->
+                        <!-- Entête avec image officielle -->
+                        <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                        <tr>
+                            <!-- Colonne gauche -->
+                            <td width="60%" style="vertical-align:top; text-align:center;">
+                                <img 
+                                    src="data:image/png;base64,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"
+                                    style="width:100%; max-width:400px;"
+                                >
+                            </td>
+
+                            <!-- Colonne droite -->
+                            <td width="40%" style="vertical-align:top; text-align:right; padding-top:20px;">
+                                <strong>N°……/MUCTAT/DRULHP/TH/plateform</strong><br><br>
+                                Thiès, le …………………
+                            </td>
+                        </tr>
+                    </table>
+
+
+                        <div class="qr-code">
+                            <img src="${qrCodeDataURL}" style="width: 120px; height: 120px;" alt="QR Code">
+                        </div>
+
+                        <div class="subject">
+                            <strong>OBJET : ${dossier.civilite} ${dossier.nom_prenom}</strong><br>
+                            - Demande de bail
+                        </div>
+
+                        <div class="reference">
+                            <strong>RÉF. : ${dossier.reference}</strong><br>
+                            - <strong>DU ${formaterDateFrancais(dossier.date_reference)}</strong>
+                        </div>
+
+                        <div class="content">
+                            <p>Monsieur,</p>
+                            
+                            <p>Par lettre citée en référence, vous avez bien voulu me transmettre pour avis et observations la demande par laquelle ${dossier.civilite} ${dossier.nom_prenom}, sollicite une concession sur la parcelle de terrain, objet du lot N°${dossier.numero_lot}, sis à ${dossier.lotissement} dans la commune ${dossier.commune}, d'une superficie de ${dossier.superficie}, en vue d'y édifier bâtiment à usage ${dossier.usage}.</p>
+                            
+                            ${dossier.observation === 'Une objection' ? 
+                                `<p>Je vous informe que le dossier soulève une objection de ma part.</p>
+                                 <p>${dossier.motif || 'Les documents ne sont pas conformes.'}</p>` : 
+                                `<p>Je vous informe que le dossier ne soulève aucune objection de ma part.</p>`
+                            }
+                            
+                            <p>Par conséquent, j'émets un avis <strong>${dossier.avis}</strong> à ladite requête.</p>
+                        </div>
+
+                        <div class="signature">
+                            <p>//-))</p>
+                            <p><strong>Monsieur le Chef du Bureau</strong><br>
+                            <strong>des Domaines de THIES.</strong></p>
+                        </div>
+                    </body>
+                    </html>
+                `;
+
+                // Créer un blob et télécharger le fichier
+                const blob = new Blob([content], { type: 'application/msword' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                
+                // Nom du fichier basé sur le nom du requérant
+                const nomFichier = `Lettre_${dossier.nom_prenom.replace(/\s+/g, '_')}.doc`;
+                a.download = nomFichier;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+       function creerNotification(dossierId, reference, message) {
+    const notification = {
+        id: Date.now().toString(),
+        dossierId: dossierId.toString(), // 🔑 CORRECTION : Toujours en string
+        reference: reference,
+        message: message,
+        date: new Date().toISOString(),
+        lue: false
+    };
+    
+    notifications.unshift(notification);
+    localStorage.setItem('DRUH_notifications', JSON.stringify(notifications));
+}
+        function supprimerNotification(dossierId) {
+    // 🔑 CORRECTION : Convertir les IDs pour la comparaison
+    notifications = notifications.filter(n => n.dossierId.toString() !== dossierId.toString());
+    localStorage.setItem('DRUH_notifications', JSON.stringify(notifications));
+}
+
+function ouvrirScan(dossierId) {
+    console.log('📂 Ouverture scan pour ID:', dossierId);
+    
+    // Vérifier si c'est un appel depuis le bouton principal
+    if (!dossierId) {
+        // Utiliser le dossier actuellement chargé dans le formulaire
+        if (!currentDossierCharge) {
+            showToast('Aucun dossier chargé. Veuillez d\'abord sauvegarder ou charger un dossier.', 'warning');
+            return;
+        }
+        dossierId = currentDossierCharge.id;
+    }
+
+    // Récupérer le dossier
+    const dossier = allDossiers.find(d => d.id.toString() === dossierId.toString());
+
+    // Vérification
+    if (!dossier) {
+        console.error('❌ Dossier non trouvé. ID:', dossierId);
+        showToast('Dossier non trouvé', 'error');
+        return;
+    }
+
+    if (!dossier.chemin_scan) {
+        showToast('Aucun scan disponible pour ce dossier', 'warning');
+        return;
+    }
+
+    console.log('✅ Ouverture du scan:', dossier.chemin_scan);
+    
+    // Ouvrir le scan dans un nouvel onglet
+    window.open(dossier.chemin_scan, '_blank');
+    
+    showToast('Scan ouvert avec succès', 'success');
+}
+
+
+    // 2️⃣ Fonction envoyerScan corrigée avec feedback visuel
+function envoyerScan() {
+    const fileInput = document.getElementById('file_scan');
+
+    if (!fileInput.files.length) {
+        showToast('Aucun fichier sélectionné', 'warning');
+        return;
+    }
+
+    const file = fileInput.files[0];
+    
+    // Vérifier la taille du fichier (10MB max)
+    if (file.size > 10 * 1024 * 1024) {
+        showToast('Le fichier est trop volumineux (max 10MB)', 'error');
+        fileInput.value = '';
+        return;
+    }
+
+    // Vérifier le type de fichier
+    const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+    if (!allowedTypes.includes(file.type)) {
+        showToast('Type de fichier non autorisé. Utilisez PDF, JPG ou PNG', 'error');
+        fileInput.value = '';
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('scan', file);
+
+    // Afficher le nom du fichier dans le champ
+    document.getElementById('chemin_scan').value = 'Upload en cours: ' + file.name;
+    
+    // Indicateur de chargement
+    showToast('Upload en cours...', 'info');
+
+    fetch('http://192.168.1.7/urbanisme/upload_scan.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => {
+        console.log('📡 Statut HTTP:', res.status);
+        return res.json();
+    })
+    .then(data => {
+        console.log('📥 Réponse upload:', data);
+        
+        if (!data.success) {
+            showToast('Erreur: ' + data.message, 'error');
+            document.getElementById('chemin_scan').value = '';
+            return;
+        }
+
+        // ✅ Mettre le chemin dans le champ
+        document.getElementById('chemin_scan').value = data.path;
+
+        // ✅ Lier au dossier en cours si chargé
+        if (currentDossierCharge) {
+            currentDossierCharge.chemin_scan = data.path;
+        }
+
+        showToast(`✅ Scan uploadé avec succès (${(data.size / 1024).toFixed(2)} KB)`, 'success');
+    })
+    .catch(err => {
+        console.error('❌ Erreur réseau:', err);
+        showToast('Erreur réseau lors de l\'upload', 'error');
+        document.getElementById('chemin_scan').value = '';
+    });
+}
+
+// 3️⃣ Fonction pour le bouton "Ouvrir Scan" du formulaire principal
+function ouvrirScanFormulaire() {
+    const cheminScan = document.getElementById('chemin_scan').value;
+    
+    if (!cheminScan || cheminScan === 'Aucun fichier sélectionné') {
+        showToast('Aucun scan disponible. Veuillez d\'abord uploader un fichier.', 'warning');
+        return;
+    }
+    
+    // Vérifier si c'est un vrai chemin (commence par /)
+    if (!cheminScan.startsWith('/')) {
+        showToast('Chemin de scan invalide', 'error');
+        return;
+    }
+    
+    console.log('📂 Ouverture scan depuis formulaire:', cheminScan);
+    window.open(cheminScan, '_blank');
+    showToast('Scan ouvert avec succès', 'success');
+}
+
+        function nouveauFormulaire() {
+            document.getElementById('bailForm').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date_reference').value = today;
+            currentDossierCharge = null;
+            document.getElementById('btn_sauvegarder').innerHTML = '<i class="fas fa-save"></i> Sauvegarder & Nouveau';
+        }
+
+        function chargerDossierDansFormulaire(dossierId) {
+    // 🔑 CORRECTION : Convertir les IDs pour la comparaison
+    const dossier = allDossiers.find(d => d.id.toString() === dossierId.toString());
+    
+    if (!dossier) {
+        console.error('Dossier non trouvé. ID recherché:', dossierId);
+        console.log('IDs disponibles:', allDossiers.map(d => d.id));
+        showToast('Dossier non trouvé', 'error');
+        return;
+    }
+
+    // Extraire la référence sans le suffixe
+    const referenceSansSuffixe = dossier.reference.replace('/MFB/DGID/CSF-TH/BDOM', '');
+
+    // Remplir le formulaire
+    document.getElementById('reference').value = referenceSansSuffixe;
+    document.getElementById('nom_prenom').value = dossier.nom_prenom;
+    document.getElementById('civilite').value = dossier.civilite;
+    document.getElementById('commune').value = dossier.commune;
+    document.getElementById('lotissement').value = dossier.lotissement;
+    document.getElementById('numero_lot').value = dossier.numero_lot;
+    document.getElementById('superficie').value = dossier.superficie;
+    document.getElementById('titre_domaine').value = dossier.titre_domaine;
+    document.getElementById('usage').value = dossier.usage;
+    document.getElementById('date_reference').value = formaterDatePourInput(dossier.date_reference);
+    document.getElementById('observation').value = dossier.observation;
+    document.getElementById('motif').value = dossier.motif || '';
+    document.getElementById('avis').value = dossier.avis;
+    document.getElementById('chemin_scan').value = dossier.chemin_scan || '';
+
+    currentDossierCharge = dossier;
+    document.getElementById('btn_sauvegarder').innerHTML = '<i class="fas fa-save"></i> Modifier le Dossier';
+
+    // Basculer vers l'onglet de saisie
+    const tabContents = document.getElementsByClassName('tab-content');
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+    }
+    
+    const tabs = document.getElementsByClassName('nav-tab');
+    for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+    }
+    
+    document.getElementById('saisie').classList.add('active');
+    tabs[0].classList.add('active');
+    
+    // Fermer le modal si ouvert
+    fermerChargerDossier();
+    
+    showToast(`Dossier ${dossier.reference} chargé pour modification`, 'success');
+}
+
+        function ouvrirChargerDossierModal() {
+            document.getElementById('chargerDossierModal').style.display = 'flex';
+            rechercherDossiersPourChargement();
+        }
+
+        function fermerChargerDossier() {
+            document.getElementById('chargerDossierModal').style.display = 'none';
+        }
+
+        function rechercherDossiersPourChargement() {
+    const terme = document.getElementById('searchChargerDossier').value.toLowerCase();
+    const tbody = document.getElementById('chargerDossierTable');
+    tbody.innerHTML = '';
+
+    let resultats = allDossiers.filter(dossier => 
+        dossier.reference.toLowerCase().includes(terme) ||
+        dossier.nom_prenom.toLowerCase().includes(terme) ||
+        dossier.commune.toLowerCase().includes(terme)
+    );
+
+    if (resultats.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: var(--text-secondary);">Aucun résultat trouvé</td></tr>';
+        return;
+    }
+
+    resultats.slice(0, 20).forEach(dossier => {
+        const row = document.createElement('tr');
+        // 🔑 CORRECTION : S'assurer que l'ID est bien passé
+        row.innerHTML = `
+            <td>${dossier.reference}</td>
+            <td>${dossier.nom_prenom}</td>
+            <td>${dossier.commune}</td>
+            <td>${formaterDateFrancais(dossier.date_creation)}</td>
+            <td>
+                <button onclick="chargerDossierDansFormulaire('${dossier.id}')" class="btn btn-primary" style="padding: 8px 12px; font-size: 0.8rem;">
+                    <i class="fas fa-edit"></i> Modifier
+                </button>
+                ${dossier.chemin_scan ? `
+                <button onclick="ouvrirScan('${dossier.id}')" class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.8rem;">
+                    <i class="fas fa-folder-open"></i> Scan
+                </button>
+                ` : ''}
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+        // ==================== EXPORT BASE DE DONNÉES ====================
+        function exporterBaseDonnees() {
+            if (allDossiers.length === 0) {
+                showToast('Aucune donnée à exporter', 'warning');
+                return;
+            }
+
+            // Préparer les données CSV
+            const entetes = [
+                'ID',
+                'Référence',
+                'Civilité',
+                'Nom et Prénoms',
+                'Commune',
+                'Lotissement',
+                'Numéro du Lot',
+                'Superficie',
+                'Titre ou Domaine',
+                'Usage',
+                'Date Référence',
+                'Observation',
+                'Motif',
+                'Avis Final',
+                'Créateur',
+                'Date Création'
+            ];
+
+            let csvContent = entetes.join(';') + '\n';
+
+            allDossiers.forEach(dossier => {
+                const ligne = [
+                    dossier.id,
+                    dossier.reference,
+                    dossier.civilite,
+                    dossier.nom_prenom,
+                    dossier.commune,
+                    dossier.lotissement,
+                    dossier.numero_lot,
+                    dossier.superficie,
+                    dossier.titre_domaine,
+                    dossier.usage,
+                    formaterDateFrancais(dossier.date_reference),
+                    dossier.observation,
+                    dossier.motif || '',
+                    dossier.avis,
+                    dossier.createur,
+                    formaterDateFrancais(dossier.date_creation)
+                ].map(champ => `"${champ}"`).join(';');
+                
+                csvContent += ligne + '\n';
+            });
+
+            // Créer et télécharger le fichier CSV
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `base_donnees_baux_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Base de données exportée avec succès', 'success');
+            ajouterEntreeJournal('export', 'Export de la base de données complète');
+        }
+
+        // ==================== SUPPRESSION DES DOSSIERS ====================
+        async function supprimerDossier(dossierId) {
+            if (currentUser.role !== 'admin') {
+                showToast('Action réservée à l\'administrateur', 'error');
+                return;
+            }
+
+            const dossier = allDossiers.find(d => d.id.toString() === dossierId.toString());
+            if (!dossier) {
+                showToast('Dossier non trouvé', 'error');
+                return;
+            }
+
+            if (!confirm(`Êtes-vous sûr de vouloir supprimer le dossier "${dossier.reference}" ? Cette action est IRRÉVERSIBLE et supprimera le dossier de la base de données PostgreSQL.`)) {
+                return;
+            }
+
+            try {
+                // 🔥 SUPPRESSION SUR LE SERVEUR POSTGRESQL
+                const response = await fetch('http://192.168.1.7/urbanisme/api/delete_dossier.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ id: dossierId })
+                });
+
+                const result = await response.json();
+                console.log('Résultat suppression:', result);
+
+                if (!result.success) {
+                    showToast('Erreur serveur: ' + result.error, 'error');
+                    return;
+                }
+
+                // ✅ Suppression réussie sur le serveur
+                // Supprimer localement
+                allDossiers = allDossiers.filter(d => d.id.toString() !== dossierId.toString());
+
+                // Supprimer les notifications associées
+                supprimerNotification(dossierId);
+
+                // Journalisation
+                ajouterEntreeJournal('suppression', `Dossier supprimé: ${dossier.reference}`, dossierId);
+
+                // Recharger les données depuis le serveur
+                await chargerDossiers();
+                chargerHistorique();
+                chargerBaseDonnees();
+                mettreAJourNotifications();
+                genererFiltresAnnee();
+
+                showToast('✅ Dossier supprimé définitivement de la base de données', 'success');
+
+            } catch (error) {
+                console.error('Erreur lors de la suppression:', error);
+                showToast('❌ Erreur de connexion au serveur', 'error');
+            }
+        }
+        // ==================== FILTRES PAR ANNÉE ====================
+        function genererFiltresAnnee() {
+            const container = document.getElementById('yearFilters');
+            const annees = new Set();
+            
+            // Extraire toutes les années des dossiers
+            allDossiers.forEach(dossier => {
+                const annee = new Date(dossier.date_creation).getFullYear();
+                annees.add(annee);
+            });
+            
+            // Trier les années
+            const anneesTriees = Array.from(annees).sort((a, b) => b - a);
+            
+            let html = `
+                <div class="year-filter ${currentYearFilter === 'all' ? 'active' : ''}" onclick="filtrerParAnnee('all')">
+                    Toutes les années
+                </div>
+            `;
+            
+            anneesTriees.forEach(annee => {
+                html += `
+                    <div class="year-filter ${currentYearFilter === annee.toString() ? 'active' : ''}" onclick="filtrerParAnnee('${annee}')">
+                        ${annee}
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function filtrerParAnnee(annee) {
+            currentYearFilter = annee;
+            genererFiltresAnnee();
+            chargerHistorique();
+        }
+
+        // ==================== RECHERCHE ET MODIFICATION ====================
+        function rechercherHistorique() {
+            const terme = document.getElementById('searchHistorique').value.toLowerCase();
+            const tbody = document.getElementById('historiqueTable');
+            tbody.innerHTML = '';
+
+            let resultats = allDossiers.filter(dossier => 
+                dossier.reference.toLowerCase().includes(terme) ||
+                dossier.nom_prenom.toLowerCase().includes(terme) ||
+                dossier.commune.toLowerCase().includes(terme) ||
+                dossier.lotissement.toLowerCase().includes(terme)
+            );
+
+            // Appliquer le filtre par année
+            if (currentYearFilter !== 'all') {
+                resultats = resultats.filter(dossier => {
+                    const anneeDossier = new Date(dossier.date_creation).getFullYear();
+                    return anneeDossier.toString() === currentYearFilter;
+                });
+            }
+
+            if (resultats.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-secondary);">Aucun résultat trouvé</td></tr>';
+                return;
+            }
+
+            resultats.forEach(dossier => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${dossier.reference}</td>
+                    <td>${dossier.nom_prenom}</td>
+                    <td>${dossier.commune}</td>
+                    <td>${dossier.lotissement}</td>
+                    <td>${formaterDateFrancais(dossier.date_creation)}</td>
+                    <td><span class="badge ${getBadgeClass(dossier.avis)}">${dossier.avis}</span></td>
+                    <td>
+                        <button onclick="chargerDossierDansFormulaire('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="genererLettreWord('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;" title="Générer Word">
+                            <i class="fas fa-file-word"></i>
+                        </button>
+                        ${dossier.chemin_scan ? `
+                        <button onclick="ouvrirScan('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;" title="Ouvrir Scan">
+                            <i class="fas fa-folder-open"></i>
+                        </button>
+                        ` : ''}
+                        ${currentUser.role === 'admin' ? `
+                        <button onclick="supprimerDossier('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px; background: var(--error-color); color: white;" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function rechercherDatabase() {
+    const terme = document.getElementById('searchDatabase').value.toLowerCase();
+    const tbody = document.getElementById('databaseTable');
+    tbody.innerHTML = '';
+
+    const resultats = allDossiers.filter(dossier => 
+        Object.values(dossier).some(value => 
+            value && value.toString().toLowerCase().includes(terme)
+        )
+    );
+
+    if (resultats.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: var(--text-secondary);">Aucun résultat trouvé</td></tr>';
+        return;
+    }
+
+    resultats.forEach(dossier => {
+        const row = document.createElement('tr');
+        // 🔑 CORRECTION : Convertir l'ID en string
+        const idAffiche = dossier.id.toString().substring(0, 8);
+        
+        row.innerHTML = `
+            <td>${idAffiche}</td>
+            <td>${dossier.reference}</td>
+            <td>${dossier.nom_prenom}</td>
+            <td>${dossier.commune}</td>
+            <td>${dossier.lotissement}</td>
+            <td>${dossier.superficie}</td>
+            <td><span class="badge ${getBadgeClass(dossier.avis)}">${dossier.avis}</span></td>
+            <td>${formaterDateFrancais(dossier.date_creation)}</td>
+            <td>
+                <button onclick="chargerDossierDansFormulaire('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;">
+                    <i class="fas fa-edit"></i>
+                </button>
+                ${currentUser.role === 'admin' ? `
+                <button onclick="supprimerDossier('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px; background: var(--error-color); color: white;">
+                    <i class="fas fa-trash"></i>
+                </button>
+                ` : ''}
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+        function reinitialiserRecherche() {
+            document.getElementById('searchHistorique').value = '';
+            chargerHistorique();
+        }
+
+        function reinitialiserRechercheDB() {
+            document.getElementById('searchDatabase').value = '';
+            chargerBaseDonnees();
+        }
+
+        function getBadgeClass(avis) {
+            switch(avis) {
+                case 'Favorable': return 'badge-success';
+                case 'Réservé': return 'badge-warning';
+                case 'Défavorable': return 'badge-error';
+                default: return 'badge-secondary';
+            }
+        }
+
+        // ==================== JOURNAL D'ACTIVITÉS ====================
+        function openJournal() {
+            document.getElementById('journalModal').style.display = 'flex';
+            document.getElementById('journalPassword').value = '';
+            document.getElementById('journalTable').innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: var(--text-secondary);">Veuillez saisir le mot de passe administrateur</td></tr>';
+        }
+
+        function fermerJournal() {
+            document.getElementById('journalModal').style.display = 'none';
+        }
+
+        document.getElementById('journalPassword').addEventListener('input', function(e) {
+            if (e.target.value === MOT_DE_PASSE_JOURNAL) {
+                chargerJournalActivites();
+            }
+        });
+
+        function chargerJournalActivites() {
+            const tbody = document.getElementById('journalTable');
+            tbody.innerHTML = '';
+
+            if (journalActivites.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: var(--text-secondary);">Aucune activité enregistrée</td></tr>';
+                return;
+            }
+
+            journalActivites.slice(0, 50).forEach(entree => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${entree.dateAffichage}</td>
+                    <td>${entree.utilisateur}</td>
+                    <td>${entree.type}</td>
+                    <td>${entree.description}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ==================== NOTIFICATIONS ====================
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+            
+            if (panel.style.display === 'block') {
+                chargerNotifications();
+            }
+        }
+
+        function chargerNotifications() {
+    const container = document.getElementById('notificationList');
+    const notificationsEnAttente = notifications.filter(n => !n.lue);
+    
+    if (notificationsEnAttente.length === 0) {
+        container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-secondary);">Aucune notification</div>';
+        return;
+    }
+    
+    let html = '';
+    notificationsEnAttente.forEach(notification => {
+        // 🔑 CORRECTION : S'assurer que dossierId est bien passé
+        html += `
+            <div style="padding: 12px; border-bottom: 1px solid var(--border-color);">
+                <div style="font-weight: 600;">${notification.reference}</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">${notification.message}</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">
+                    ${new Date(notification.date).toLocaleDateString('fr-FR')}
+                </div>
+                <button onclick="genererLettreWordDepuisNotification('${notification.dossierId}')" class="btn btn-success" style="margin-top: 8px; padding: 6px 12px; font-size: 0.75rem;">
+                    <i class="fas fa-file-word"></i> Générer Document
+                </button>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+async function genererLettreWordDepuisNotification(dossierId) {
+    if (!currentUser) {
+        showToast('Veuillez vous connecter', 'error');
+        return;
+    }
+
+    await chargerDossiers();
+
+    console.log('🔎 Recherche dossier pour notification. dossierId:', dossierId);
+
+    // Recherche par ID
+    let dossier = allDossiers.find(d => d.id != null && d.id.toString() === dossierId.toString());
+
+    // Si non trouvé par ID, tenter de retrouver via la notification (référence)
+    if (!dossier) {
+        const notif = notifications.find(n => n.dossierId && n.dossierId.toString() === dossierId.toString());
+        console.log('Notification associée:', notif);
+
+        if (notif && notif.reference) {
+            // Chercher une correspondance exacte ou partielle sur la référence
+            dossier = allDossiers.find(d => d.reference && (d.reference === notif.reference || d.reference.includes(notif.reference) || notif.reference.includes(d.reference)));
+        }
+    }
+
+    // Si toujours non trouvé, journaliser les IDs disponibles pour aide au débogage
+    if (!dossier) {
+        console.error('Dossier non trouvé pour notification. ID recherché:', dossierId);
+        console.log('IDs disponibles:', allDossiers.map(d => d.id));
+        showToast('Dossier non trouvé', 'error');
+        return;
+    }
+
+    // 👉 ON PASSE DIRECTEMENT LE DOSSIER
+    await genererLettreWord(dossier);
+}
+
+
+        // ==================== FONCTIONS DE DONNÉES ====================
+        function mettreAJourStatistiques() {
+            const total = allDossiers.length;
+            const favorables = allDossiers.filter(item => item.avis === 'Favorable').length;
+            const reserves = allDossiers.filter(item => item.avis === 'Réservé').length;
+            const defavorables = allDossiers.filter(item => item.avis === 'Défavorable').length;
+            const enAttente = allDossiers.filter(item => item.statut_document === 'en_attente').length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statFavorables').textContent = favorables;
+            document.getElementById('statReserves').textContent = reserves;
+            document.getElementById('statDefavorables').textContent = defavorables;
+            document.getElementById('statEnAttente').textContent = enAttente;
+        }
+
+        function mettreAJourNotifications() {
+            const notificationsNonLues = notifications.filter(n => !n.lue).length;
+            document.getElementById('notificationCount').textContent = notificationsNonLues;
+        }
+
+        function chargerHistorique() {
+    const tbody = document.getElementById('historiqueTable');
+    tbody.innerHTML = '';
+
+    let dossiersAffiches = allDossiers;
+
+    // Appliquer le filtre par année
+    if (currentYearFilter !== 'all') {
+        dossiersAffiches = allDossiers.filter(dossier => {
+            const anneeDossier = new Date(dossier.date_creation).getFullYear();
+            return anneeDossier.toString() === currentYearFilter;
+        });
+    }
+
+    if (dossiersAffiches.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-secondary);">Aucun dossier trouvé</td></tr>';
+        return;
+    }
+
+    dossiersAffiches.slice(0, 50).forEach(dossier => {
+        const row = document.createElement('tr');
+        // 🔑 CORRECTION : S'assurer que les IDs sont bien passés
+        row.innerHTML = `
+            <td>${dossier.reference}</td>
+            <td>${dossier.nom_prenom}</td>
+            <td>${dossier.commune}</td>
+            <td>${dossier.lotissement}</td>
+            <td>${formaterDateFrancais(dossier.date_creation)}</td>
+            <td><span class="badge ${getBadgeClass(dossier.avis)}">${dossier.avis}</span></td>
+            <td>
+                <button onclick="chargerDossierDansFormulaire('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;" title="Modifier">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="genererLettreWord('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;" title="Générer Word">
+                    <i class="fas fa-file-word"></i>
+                </button>
+                ${dossier.chemin_scan ? `
+                <button onclick="ouvrirScan('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;" title="Ouvrir Scan">
+                    <i class="fas fa-folder-open"></i>
+                </button>
+                ` : ''}
+                ${currentUser.role === 'admin' ? `
+                <button onclick="supprimerDossier('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px; background: var(--error-color); color: white;" title="Supprimer">
+                    <i class="fas fa-trash"></i>
+                </button>
+                ` : ''}
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+        function chargerBaseDonnees() {
+    const tbody = document.getElementById('databaseTable');
+    tbody.innerHTML = '';
+
+    if (allDossiers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: var(--text-secondary);">Aucune donnée disponible</td></tr>';
+        return;
+    }
+
+    allDossiers.forEach(dossier => {
+        const row = document.createElement('tr');
+        // 🔑 CORRECTION : Convertir l'ID en string avant d'utiliser substring
+        const idAffiche = dossier.id.toString().substring(0, 8);
+        
+        row.innerHTML = `
+            <td>${idAffiche}</td>
+            <td>${dossier.reference}</td>
+            <td>${dossier.nom_prenom}</td>
+            <td>${dossier.commune}</td>
+            <td>${dossier.lotissement}</td>
+            <td>${dossier.superficie}</td>
+            <td><span class="badge ${getBadgeClass(dossier.avis)}">${dossier.avis}</span></td>
+            <td>${formaterDateFrancais(dossier.date_creation)}</td>
+            <td>
+                <button onclick="chargerDossierDansFormulaire('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px;">
+                    <i class="fas fa-edit"></i>
+                </button>
+                ${currentUser.role === 'admin' ? `
+                <button onclick="supprimerDossier('${dossier.id}')" class="btn-icon" style="width: 34px; height: 34px; background: var(--error-color); color: white;">
+                    <i class="fas fa-trash"></i>
+                </button>
+                ` : ''}
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+        function ajouterEntreeJournal(type, description, dossierId = null) {
+            const entree = {
+                id: Date.now().toString(),
+                type: type,
+                utilisateur: currentUser.nom,
+                utilisateurId: currentUser.id,
+                description: description,
+                dossierId: dossierId,
+                timestamp: new Date().toISOString(),
+                dateAffichage: new Date().toLocaleString('fr-FR')
+            };
+            
+            journalActivites.unshift(entree);
+            localStorage.setItem('DRUH_journal', JSON.stringify(journalActivites));
+        }
+
+        // ==================== INITIALISATION AU CHARGEMENT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser les données
+            initialiserDonnees();
+            
+            // Vérifier la session existante
+            const session = localStorage.getItem('DRUH_session');
+            if (session) {
+                currentUser = JSON.parse(session);
+                document.getElementById('authScreen').style.display = 'none';
+                document.getElementById('appScreen').style.display = 'block';
+                showApp();
+            }
+
+            // Gestion du fichier scan
+            document.getElementById('file_scan').addEventListener('change', function () {
+                if (!this.files.length) return;
+
+                envoyerScan(); // 🔥 OBLIGATOIRE
+            });
+
+            // Recherche avec Enter
+            document.getElementById('searchHistorique').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') rechercherHistorique();
+            });
+
+            document.getElementById('searchDatabase').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') rechercherDatabase();
+            });
+
+            document.getElementById('searchChargerDossier').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') rechercherDossiersPourChargement();
+            });
+
+            // Initialiser la date du jour
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date_reference').value = today;
+        });
+
+        function initialiserEvenementsFormulaire() {
+            document.getElementById('btn_sauvegarder').addEventListener('click', sauvegarderDossier);
+            document.getElementById('btn_generer_word').addEventListener('click', () => genererLettreWord());
+            document.getElementById('btn_ouvrir_scan').addEventListener('click', ouvrirScan);
+            document.getElementById('btn_nouveau').addEventListener('click', nouveauFormulaire);
+            document.getElementById('btn_charger_dossier').addEventListener('click', ouvrirChargerDossierModal);
+        }
+    </script>
+</body>
+</html>

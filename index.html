@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direction de l'Urbanisme de Thiès - Accueil</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Hero Section avec Animation */
+        .hero {
+            position: relative;
+            min-height: 100vh;;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            overflow: hidden;
+            width: 100vw; /* 100% de la largeur de la fenêtre */
+            margin-left: calc(-50vw + 50%); /* Centrage parfait */
+        }
+
+        /* Couches d'images animées */
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Première couche d'animation */
+        .hero::before {
+            animation: slideImagesHero1 35s infinite;
+            z-index: 1;
+        }
+
+        /* Deuxième couche pour effet de fondu fluide */
+        .hero::after {
+            animation: slideImagesHero2 35s infinite;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        /* Overlay sombre pour lisibilité du texte */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+           background: linear-gradient(135deg, 
+                rgba(95, 128, 236, 0.85) 0%, 
+                rgba(59, 130, 246, 0.75) 50%,
+                rgba(37, 99, 235, 0.85) 100%);
+            z-index: 3;
+        }
+
+        /* Contenu du hero */
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        /* Animation du texte rotatif */
+        .rotating-text {
+            display: block;
+            min-height: 2em;
+            position: relative;
+            width: 100%;
+        }
+
+        .rotating-text span {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            animation: rotateText 15s infinite;
+            white-space: nowrap;
+        }
+
+        .rotating-text span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .rotating-text span:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        .rotating-text span:nth-child(3) {
+            animation-delay: 10s;
+        }
+
+        @keyframes rotateText {
+            0%, 33.33% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            36.66%, 100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: white;
+            color: #1e40af;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-primary:hover {
+            background: #f0f9ff;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations de changement d'images */
+        @keyframes slideImagesHero1 {
+            0%, 14.28% { 
+                background-image: url('images/urba1.jpg');
+                opacity: 1;
+            }
+            14.29%, 28.57% { 
+                background-image: url('images/u5.jpeg');
+                opacity: 1;
+            }
+            28.58%, 42.85% { 
+                background-image: url('images/u4.jpeg');
+                opacity: 1;
+            }
+            42.86%, 57.14% { 
+                background-image: url('images/u1.jpeg');
+                opacity: 1;
+            }
+            57.15%, 71.42% { 
+                background-image: url('images/thies-vue-aerienne.png');
+                opacity: 1;
+            }
+            71.43%, 85.71% { 
+                background-image: url('images/place-thies.jpeg');
+                opacity: 1;
+            }
+            85.72%, 100% { 
+                background-image: url('images/rond-point-thies.png');
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideImagesHero2 {
+            0%, 7.14% { 
+                opacity: 0;
+            }
+            7.15%, 14.28% { 
+                background-image: url('images/urba1.jpg');
+                opacity: 1;
+            }
+            14.29%, 21.42% {
+                opacity: 0;
+            }
+            21.43%, 28.57% { 
+                background-image: url('images/u5.jpeg');
+                opacity: 1;
+            }
+            28.58%, 35.71% {
+                opacity: 0;
+            }
+            35.72%, 42.85% { 
+                background-image: url('images/u4.jpeg');
+                opacity: 1;
+            }
+            42.86%, 50% {
+                opacity: 0;
+            }
+            50.01%, 57.14% { 
+                background-image: url('images/u1.jpeg');
+                opacity: 1;
+            }
+            57.15%, 64.28% {
+                opacity: 0;
+            }
+            64.29%, 71.42% { 
+                background-image: url('images/thies-vue-aerienne.png');
+                opacity: 1;
+            }
+            71.43%, 78.57% {
+                opacity: 0;
+            }
+            78.58%, 85.71% { 
+                background-image: url('images/place-thies.jpeg');
+                opacity: 1;
+            }
+            85.72%, 92.85% {
+                opacity: 0;
+            }
+            92.86%, 100% { 
+                background-image: url('images/rond-point-thies.png');
+                opacity: 1;
+            }
+        }
+
+        /* Animation d'apparition du contenu */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Effet de zoom subtil sur les images */
+        @keyframes zoomEffect {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hero::before {
+            animation: slideImagesHero1 35s infinite, zoomEffect 35s infinite;
+        }
+
+        .hero::after {
+            animation: slideImagesHero2 35s infinite, zoomEffect 35s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 500px;
+                padding: 3rem 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .btn-primary {
+                padding: 0.875rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+               /* =============== MOT DU CHEF =============== */
+/* Titre Mot du Chef */
+.section-header {
+    text-align: center;
+}
+
+.section-header h3 {
+    color: #1e40af; /* bleu institutionnel */
+    font-size: 2rem;
+    margin-top: 10px;
+}
+
+/* Si tu veux aussi styliser le label (même s’il est vide) */
+.section-label {
+    display: block;
+    color: #2563eb;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.chef-message {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: center;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.chef-photo img {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.chef-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #334155;
+    margin-bottom: 15px;
+}
+
+.chef-signature {
+    margin-top: 20px;
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.chef-signature strong {
+    font-size: 16px;
+    color: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chef-message {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .chef-photo {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+}
+/* Animation fade-in-up */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+        /* Section de démonstration */
+        .demo-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: #f5f5f5;
+        }
+
+        .demo-section h3 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-section p {
+            color: #6b7280;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Carte du footer */
+        #footerMap {
+            width: 100%;
+            height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Animation du marker */
+        .custom-footer-marker {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #footerMap {
+                height: 180px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <div>
+                        <h1>Direction de l'Urbanisme</h1>
+                        <p>Région de Thiès</p>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="vf_plateforme.html">Gestion des Baux</a></li>
+                    <li><a href="geoportail_final.html">Géoportail</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+     <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Division Régionale de l'urbanisme, du Logement et de l'hygiène Publique</h2>
+            <p class="rotating-text">
+                <span>Vos démarches urbaines, simplifiées et sécurisées</span>
+                <span>Gestion du foncier et de l’habitat</span>
+                <span>Service public de proximité</span>
+            </p>
+            <a href="services.html" class="btn-primary">Nos Services →</a>
+        </div>
+    </section>
+    <br>
+
+    <!-- Mot du Chef de Division -->
+<section class="animated-section">
+    <div class="container">
+        <div class="section-header fade-in-up">
+            <span class="section-label"></span>
+            <h3>Mot du Chef de la Division Régionale</h3>
+        </div>
+
+        <div class="chef-message fade-in-up">
+            <div class="chef-photo">
+                <img src="images/chef-division.png" alt="Chef de la Division Régionale de l'Urbanisme">
+            </div>
+
+            <div class="chef-text">
+                <p>
+                    La Division Régionale de l’Urbanisme de Thiès œuvre au quotidien pour un
+                    développement urbain harmonieux, durable et conforme aux orientations
+                    nationales en matière d’aménagement du territoire.
+                </p>
+                <p>
+                    À travers nos missions de planification, de contrôle et d’accompagnement
+                    des collectivités territoriales, nous nous engageons à offrir aux citoyens
+                    des services transparents, efficaces et accessibles.
+                </p>
+
+                <div class="chef-signature">
+                    <strong>Nom et Prénom</strong><br>
+                    Chef de la Division Régionale de l’Urbanisme de Thiès
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services-preview animated-section">
+    <div class="container">
+        <div class="section-header fade-in-up">
+            <h3>Démarches rapides</h3>
+            <p>Accédez directement aux principales procédures</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card fade-in-up">
+                <h3>Permis de construire</h3>
+                <p>Obtenez votre autorisation pour vos projets de construction</p>
+                <a href="services.html">Commencer →</a>
+            </div>
+
+            <div class="service-card fade-in-up">
+                <h3>Certificat d’urbanisme</h3>
+                <p>Informations réglementaires sur votre terrain</p>
+                <a href="services.html">Commencer →</a>
+            </div>
+
+            <div class="service-card fade-in-up">
+                <h3>Lotissement</h3>
+                <p>Étude technique réglementaire</p>
+                <a href="services.html">Commencer →</a>
+            </div>
+
+            <div class="service-card fade-in-up">
+                <h3>Plan d'Aménagement</h3>
+                <p>Consultation des plans de développement urbain</p>
+                <a href="services.html">Commencer →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Services Cards 
+    <section class="services-preview">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Demande de Permis de Construire</h3>
+                    <p>Obtenez votre autorisation pour vos projets de construction</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Certificat d'Urbanisme</h3>
+                    <p>Informations réglementaires sur votre terrain</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Plan d'Aménagement</h3>
+                    <p>Consultation des plans de développement urbain</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>Lotissement</h3>
+                    <p>Dossiers de création et modification de lotissements</p>
+                </div>
+            </div>
+        </div>
+    </section>-->
+
+    <section class="demo-section animated-section">
+    <div class="container">
+        <h3 class="fade-in-up">Comment se déroule une démarche ?</h3>
+
+        <div class="services-grid">
+            <div class="service-card fade-in-up">1️⃣ Dépôt de la demande</div>
+            <div class="service-card fade-in-up">2️⃣ Étude technique</div>
+            <div class="service-card fade-in-up">3️⃣ Visite de terrain</div>
+            <div class="service-card fade-in-up">4️⃣ Validation</div>
+            <div class="service-card fade-in-up">5️⃣ Retrait du document</div>
+        </div>
+    </div>
+</section>
+
+    <!-- Actualités -->
+    <section class="actualites">
+        <div class="container">
+            <h2>Actualités</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <h4>Nouveau Plan Directeur d'Urbanisme 2025</h4>
+                    <p>Consultation publique en cours jusqu'au 31 décembre 2025</p>
+                    <span class="date">01 Décembre 2025</span>
+                </div>
+                <div class="news-card">
+                    <h4>Digitalisation des Services</h4>
+                    <p>Découvrez notre nouveau géoportail interactif</p>
+                    <span class="date">15 Novembre 2025</span>
+                </div>
+                <div class="news-card">
+                    <h4>Nouvelles Zones d'Aménagement</h4>
+                    <p>Extension des zones résidentielles au nord de Thiès</p>
+                    <span class="date">10 Novembre 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <div style="text-align:center; margin-top:30px;">
+            <a href="geoportail_final.html" class="btn-primary">
+                🗺️ Ouvrir le Géoportail Régional
+            </a>
+        </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Direction de l'Urbanisme</h4>
+                    <p>Ville de Thiès - Sénégal</p>
+                    <!-- Carte de localisation -->
+                    <div id="footerMap"></div>
+                </div>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Plan du site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>Q3V9+RQH, Thiès</p>
+                    <p>urbanisme@ville-thies.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Direction de l'Urbanisme de Thiès - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Script pour initialiser la carte -->
+    <script>
+        // Attendre que tout soit chargé
+        window.addEventListener('load', function() {
+            console.log('Initialisation de la carte footer...');
+            
+            setTimeout(function() {
+                try {
+                    // Vérifier que Leaflet est bien chargé
+                    if (typeof L === 'undefined') {
+                        console.error('Leaflet n\'est pas chargé !');
+                        return;
+                    }
+                    
+                    // Vérifier que l'élément existe
+                    const mapElement = document.getElementById('footerMap');
+                    if (!mapElement) {
+                        console.error('Élément #footerMap introuvable !');
+                        return;
+                    }
+                    
+                    console.log('Création de la carte...');
+                    
+                    // Coordonnées de Q3V9+RQH, Thiès
+                    const lat = 14.79503;
+                    const lng = -16.9306;
+                    
+                    // Créer la carte
+                    const footerMap = L.map('footerMap', {
+                        center: [lat, lng],
+                        zoom: 15,
+                        zoomControl: true,
+                        scrollWheelZoom: false,
+                        dragging: true,
+                        touchZoom: true,
+                        doubleClickZoom: true
+                    });
+                    
+                    console.log('Ajout du fond de carte...');
+                    
+                    // Ajouter le fond de carte
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap',
+                        maxZoom: 19
+                    }).addTo(footerMap);
+                    
+                    // Créer l'icône personnalisée
+                    const customIcon = L.divIcon({
+                        className: 'custom-footer-marker',
+                        html: `
+                            <div style="
+                                background: #ef4444;
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50% 50% 50% 0;
+                                transform: rotate(-45deg);
+                                border: 3px solid white;
+                                box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            ">
+                                <span style="
+                                    color: white;
+                                    font-size: 20px;
+                                    transform: rotate(45deg);
+                                ">🏛️</span>
+                            </div>
+                        `,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40]
+                    });
+                    
+                    // Ajouter le marker
+                    const marker = L.marker([lat, lng], { icon: customIcon }).addTo(footerMap);
+                    
+                    // Ajouter le popup
+                    marker.bindPopup(`
+                        <div style="text-align: center; padding: 8px;">
+                            <strong style="color: #1e40af; font-size: 15px;">Direction de l'Urbanisme</strong><br>
+                            <span style="color: #6b7280; font-size: 13px;">Ville de Thiès</span><br>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" 
+                               target="_blank" 
+                               style="color: #3b82f6; font-size: 12px; text-decoration: none; margin-top: 8px; display: inline-block; font-weight: bold;">
+                               📍 Ouvrir dans Google Maps →
+                            </a>
+                        </div>
+                    `).openPopup();
+                    
+                    // Ajuster la taille
+                    setTimeout(function() {
+                        footerMap.invalidateSize();
+                    }, 250);
+                    
+                    console.log('✅ Carte footer initialisée avec succès !');
+                    
+                } catch (error) {
+                    console.error('❌ Erreur lors de l\'initialisation de la carte:', error);
+                }
+            }, 500); // Attendre 500ms pour s'assurer que tout est chargé
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+    const elements = document.querySelectorAll(".fade-in-up");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target); // animation une seule fois
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(el => observer.observe(el));
+
+});
+ document.addEventListener('DOMContentLoaded', function() {
+        const geoportailLinks = document.querySelectorAll('a[href*="geoportail"]');
+        
+        geoportailLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isLoggedIn = sessionStorage.getItem('geoportail_logged_in');
+                
+                if (isLoggedIn) {
+                    window.location.href = 'geoportail_final.html';
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
